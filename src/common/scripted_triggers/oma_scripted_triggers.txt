@@ -1,8 +1,8 @@
-﻿oma_aid_army_selected_trigger = {
-	OR = {
-		scope:oma_tiny = yes
-		scope:oma_small = yes
-		scope:oma_medium = yes
-		scope:oma_large = yes
+﻿# The events do not pause the game, so the war can end or the gold can run out before a choice.
+oma_can_send_aid_trigger = {
+	custom_tooltip = {
+		text = oma_aid_war_over_tt
+		scope:target ?= { is_war_leader = scope:recipient }
 	}
+	gold >= oma_aid_gold_cost_value
 }

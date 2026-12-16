@@ -2,22 +2,13 @@
 
 Facts about the CK3 1.20 script that the mod depends on. Each fact was checked against the vanilla game files. The file references point to the vanilla `game/` folder.
 
-## Two choices in one interaction
+## Choices after the war picker
 
-A character interaction has no native numeric picker or slider. `send_options_exclusive` applies to every option of the interaction, so one interaction cannot hold two exclusive groups.
+The war-picker window (`interface = interfere_in_war`, `gui/interaction_interfere_in_war.gui`) shows the war list, the effects, the acceptance and the send button. It has no send-options section, so `send_option` blocks of an interaction with this interface never appear in game. A mod can not add a new interaction interface, and a changed copy of the window would override a vanilla file.
 
-Vanilla works around this with `send_options_exclusive = no` and a manual exclusion in each option's `is_valid`: the option is invalid when a sibling flag is set, with the shared tooltip `interactions_general.tt.only_one_request`. Examples: the merchant patron requests (`common/character_interactions/11_gdp_merchant_interactions.txt`, `request_gold` and its siblings) and the ransom gold options in the same file.
+The mod therefore keeps the war picker and asks for the other choices in events. Events that an interaction triggers keep its saved scopes: `call_ally.0001` (`events/`, triggered from `call_ally_interaction` in `common/character_interactions/00_alliance.txt:340`) reads `scope:actor` and `scope:recipient`. The mod also reads `scope:target`, the picked war, in its events.
 
-The mod uses this pattern. The three tier options exclude each other, and the hook option is an independent toggle. The engine documentation (`_character_interactions.info`) asks for no more than 4 or 5 non-exclusive options visible at one time; the mod shows 4.
-
-`is_shown` must not read other option flags. Only `is_valid` and `starts_enabled` may.
-
-## Cost and acceptance from option flags
-
-- `cost` can read option flags. `common/character_interactions/00_character_interactions.txt` adds influence only when `scope:influence_send_option = yes`. The mod sets the gold cost from the selected tier the same way.
-- `auto_accept` accepts a trigger that reads an option flag. `common/character_interactions/00_alliance.txt` auto-accepts when `scope:hook = yes`. The mod auto-accepts when the hook option is not selected.
-- The engine takes the `cost` when the interaction is sent, not when it is accepted (`_character_interactions.info`). A refused interaction keeps the payment unless `on_decline` gives it back. Vanilla refunds piety this way in `common/character_interactions/00_religious_interactions.txt`.
-- `can_add_hook = { target = ... type = favor_hook }` checks whether a hook can be added. Vanilla uses it in `common/character_interactions/00_prison_interactions.txt`.
+A saved scope value (`save_scope_value_as` with a flag) set in an event option carries into the event that the option triggers. The mod saves the army size as `scope:oma_size` this way. An option trigger runs before that option's effects, so the size choice checks each price with a separate script value per size.
 
 ## Army bound to a war
 

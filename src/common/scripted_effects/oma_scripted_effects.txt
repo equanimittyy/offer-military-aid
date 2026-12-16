@@ -1,4 +1,4 @@
-﻿# scope:target is the war picked in the interaction window, which the recipient leads.
+﻿# scope:target is the war picked in the interaction window, which the recipient leads. The events keep the interaction scopes.
 oma_save_enemy_leader_effect = {
 	scope:target = {
 		if = {
@@ -134,5 +134,37 @@ oma_spawn_aid_army_effect = {
 			inheritable = no
 			name = oma_aid_army_name
 		}
+	}
+}
+
+# The reward options of oma_military_aid.0002 run this. Root is the actor.
+oma_send_aid_effect = {
+	remove_short_term_gold = oma_aid_gold_cost_value
+	oma_save_enemy_leader_effect = yes
+	scope:recipient = { oma_spawn_aid_army_effect = yes }
+	scope:oma_enemy_leader = {
+		if = {
+			limit = { has_variable_list = oma_used_funded_enemy_cb }
+			remove_list_variable = {
+				name = oma_used_funded_enemy_cb
+				target = scope:actor
+			}
+		}
+		add_opinion = {
+			target = scope:actor
+			modifier = oma_funded_enemy_opinion
+			opinion = oma_aid_enemy_opinion_value
+		}
+		custom_description = {
+			text = oma_funded_enemy_cb_granted_tt
+			subject = scope:oma_enemy_leader
+			object = scope:actor
+		}
+	}
+	stress_impact = {
+		generous = minor_stress_impact_loss
+		compassionate = minor_stress_impact_loss
+		greedy = minor_stress_impact_gain
+		callous = minor_stress_impact_gain
 	}
 }

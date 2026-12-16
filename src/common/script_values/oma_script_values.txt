@@ -1,18 +1,18 @@
-﻿# All values read the option flags of oma_offer_military_aid_interaction, so they are valid only inside it.
+﻿# Size values read scope:oma_size, which the size choice in oma_military_aid.0001 saves.
 
 # Men-at-arms stacks of 100 soldiers: about 20% infantry, 20% pikemen, 30% ranged and 30% cavalry.
 oma_aid_infantry_stacks_value = {
 	value = 5
 	if = {
-		limit = { scope:oma_tiny = yes }
+		limit = { scope:oma_size = flag:tiny }
 		value = 2
 	}
 	else_if = {
-		limit = { scope:oma_medium = yes }
+		limit = { scope:oma_size = flag:medium }
 		value = 10
 	}
 	else_if = {
-		limit = { scope:oma_large = yes }
+		limit = { scope:oma_size = flag:large }
 		value = 20
 	}
 }
@@ -20,15 +20,15 @@ oma_aid_infantry_stacks_value = {
 oma_aid_pikemen_stacks_value = {
 	value = 5
 	if = {
-		limit = { scope:oma_tiny = yes }
+		limit = { scope:oma_size = flag:tiny }
 		value = 2
 	}
 	else_if = {
-		limit = { scope:oma_medium = yes }
+		limit = { scope:oma_size = flag:medium }
 		value = 10
 	}
 	else_if = {
-		limit = { scope:oma_large = yes }
+		limit = { scope:oma_size = flag:large }
 		value = 20
 	}
 }
@@ -36,15 +36,15 @@ oma_aid_pikemen_stacks_value = {
 oma_aid_ranged_stacks_value = {
 	value = 8
 	if = {
-		limit = { scope:oma_tiny = yes }
+		limit = { scope:oma_size = flag:tiny }
 		value = 3
 	}
 	else_if = {
-		limit = { scope:oma_medium = yes }
+		limit = { scope:oma_size = flag:medium }
 		value = 15
 	}
 	else_if = {
-		limit = { scope:oma_large = yes }
+		limit = { scope:oma_size = flag:large }
 		value = 30
 	}
 }
@@ -52,15 +52,15 @@ oma_aid_ranged_stacks_value = {
 oma_aid_cavalry_stacks_value = {
 	value = 7
 	if = {
-		limit = { scope:oma_tiny = yes }
+		limit = { scope:oma_size = flag:tiny }
 		value = 3
 	}
 	else_if = {
-		limit = { scope:oma_medium = yes }
+		limit = { scope:oma_size = flag:medium }
 		value = 15
 	}
 	else_if = {
-		limit = { scope:oma_large = yes }
+		limit = { scope:oma_size = flag:large }
 		value = 30
 	}
 }
@@ -69,89 +69,130 @@ oma_aid_cavalry_stacks_value = {
 oma_aid_siege_stacks_value = {
 	value = 2
 	if = {
-		limit = { scope:oma_tiny = yes }
+		limit = { scope:oma_size = flag:tiny }
 		value = 1
 	}
 	else_if = {
-		limit = { scope:oma_medium = yes }
+		limit = { scope:oma_size = flag:medium }
 		value = 3
 	}
 	else_if = {
-		limit = { scope:oma_large = yes }
+		limit = { scope:oma_size = flag:large }
 		value = 4
 	}
 }
 
 # Prices are vanilla mercenary rates for these armies, rounded to 50: half the men-at-arms recruit cost (MAA_COST_RATIO in defines). Recompute them when the army make-up changes.
-oma_aid_gold_cost_value = {
+oma_tiny_aid_gold_cost_value = {
 	if = {
 		limit = {
-			scope:actor.culture = { has_cultural_era_or_later = culture_era_late_medieval }
+			culture = { has_cultural_era_or_later = culture_era_late_medieval }
+		}
+		value = 200
+	}
+	else_if = {
+		limit = {
+			culture = { has_cultural_era_or_later = culture_era_high_medieval }
+		}
+		value = 150
+	}
+	else_if = {
+		limit = {
+			culture = { has_cultural_era_or_later = culture_era_early_medieval }
+		}
+		value = 150
+	}
+	else = {
+		value = 100
+	}
+}
+
+oma_small_aid_gold_cost_value = {
+	if = {
+		limit = {
+			culture = { has_cultural_era_or_later = culture_era_late_medieval }
 		}
 		value = 500
-		if = {
-			limit = { scope:oma_tiny = yes }
-			value = 200
-		}
-		else_if = {
-			limit = { scope:oma_medium = yes }
-			value = 1050
-		}
-		else_if = {
-			limit = { scope:oma_large = yes }
-			value = 2050
-		}
 	}
 	else_if = {
 		limit = {
-			scope:actor.culture = { has_cultural_era_or_later = culture_era_high_medieval }
+			culture = { has_cultural_era_or_later = culture_era_high_medieval }
 		}
 		value = 400
-		if = {
-			limit = { scope:oma_tiny = yes }
-			value = 150
-		}
-		else_if = {
-			limit = { scope:oma_medium = yes }
-			value = 800
-		}
-		else_if = {
-			limit = { scope:oma_large = yes }
-			value = 1550
-		}
 	}
 	else_if = {
 		limit = {
-			scope:actor.culture = { has_cultural_era_or_later = culture_era_early_medieval }
+			culture = { has_cultural_era_or_later = culture_era_early_medieval }
 		}
 		value = 350
-		if = {
-			limit = { scope:oma_tiny = yes }
-			value = 150
-		}
-		else_if = {
-			limit = { scope:oma_medium = yes }
-			value = 700
-		}
-		else_if = {
-			limit = { scope:oma_large = yes }
-			value = 1350
-		}
 	}
 	else = {
 		value = 300
-		if = {
-			limit = { scope:oma_tiny = yes }
-			value = 100
+	}
+}
+
+oma_medium_aid_gold_cost_value = {
+	if = {
+		limit = {
+			culture = { has_cultural_era_or_later = culture_era_late_medieval }
 		}
-		else_if = {
-			limit = { scope:oma_medium = yes }
-			value = 600
+		value = 1050
+	}
+	else_if = {
+		limit = {
+			culture = { has_cultural_era_or_later = culture_era_high_medieval }
 		}
-		else_if = {
-			limit = { scope:oma_large = yes }
-			value = 1200
+		value = 800
+	}
+	else_if = {
+		limit = {
+			culture = { has_cultural_era_or_later = culture_era_early_medieval }
 		}
+		value = 700
+	}
+	else = {
+		value = 600
+	}
+}
+
+oma_large_aid_gold_cost_value = {
+	if = {
+		limit = {
+			culture = { has_cultural_era_or_later = culture_era_late_medieval }
+		}
+		value = 2050
+	}
+	else_if = {
+		limit = {
+			culture = { has_cultural_era_or_later = culture_era_high_medieval }
+		}
+		value = 1550
+	}
+	else_if = {
+		limit = {
+			culture = { has_cultural_era_or_later = culture_era_early_medieval }
+		}
+		value = 1350
+	}
+	else = {
+		value = 1200
+	}
+}
+
+# The size choice needs each price before scope:oma_size exists, so every size has its own value.
+oma_aid_gold_cost_value = {
+	value = oma_small_aid_gold_cost_value
+	if = {
+		limit = { scope:oma_size = flag:tiny }
+		value = oma_tiny_aid_gold_cost_value
+	}
+	else_if = {
+		limit = { scope:oma_size = flag:medium }
+		value = oma_medium_aid_gold_cost_value
+	}
+	else_if = {
+		limit = { scope:oma_size = flag:large }
+		value = oma_large_aid_gold_cost_value
 	}
 }
 
@@ -159,15 +200,15 @@ oma_aid_gold_cost_value = {
 oma_aid_opinion_value = {
 	value = 20
 	if = {
-		limit = { scope:oma_tiny = yes }
+		limit = { scope:oma_size = flag:tiny }
 		value = 10
 	}
 	else_if = {
-		limit = { scope:oma_medium = yes }
+		limit = { scope:oma_size = flag:medium }
 		value = 30
 	}
 	else_if = {
-		limit = { scope:oma_large = yes }
+		limit = { scope:oma_size = flag:large }
 		value = 50
 	}
 }
@@ -175,15 +216,52 @@ oma_aid_opinion_value = {
 oma_aid_enemy_opinion_value = {
 	value = -20
 	if = {
-		limit = { scope:oma_tiny = yes }
+		limit = { scope:oma_size = flag:tiny }
 		value = -10
 	}
 	else_if = {
-		limit = { scope:oma_medium = yes }
+		limit = { scope:oma_size = flag:medium }
 		value = -30
 	}
 	else_if = {
-		limit = { scope:oma_large = yes }
+		limit = { scope:oma_size = flag:large }
 		value = -50
+	}
+}
+
+# The recipient agrees to owe a favor at 0 or more.
+oma_aid_hook_acceptance_value = {
+	value = -50
+	add = oma_aid_opinion_value
+	if = {
+		limit = {
+			scope:target = { fp2_struggle_contract_assistance_war_losing_trigger = yes }
+		}
+		add = 50
+	}
+	else_if = {
+		limit = {
+			scope:target = { fp2_struggle_contract_assistance_war_winning_trigger = yes }
+		}
+		add = -50
+	}
+	add = "scope:recipient.opinion(scope:actor)"
+	if = {
+		limit = {
+			scope:recipient = { has_trait = greedy }
+		}
+		add = 20
+	}
+	if = {
+		limit = {
+			scope:recipient = { has_trait = paranoid }
+		}
+		add = -20
+	}
+	if = {
+		limit = {
+			scope:recipient = { has_trait = arrogant }
+		}
+		add = -30
 	}
 }

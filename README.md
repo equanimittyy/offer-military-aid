@@ -1,11 +1,11 @@
 # Offer Military Aid
 
-A Crusader Kings III mod for patch 1.21.x. It adds one character interaction: pay gold to give a ruler at war an army of hired troops. The army fights in the war that you pick, and it disbands when that war ends.
+A Crusader Kings III mod for patch 1.21.x. It adds one character interaction: pay gold to give a ruler at war an army of hired troops. You pick the war in the interaction window, then the army and the reward in two events. The army disbands when that war ends.
 
 ## In game
 
 - **Armies:** Tiny, Small, Medium, or Large. The price follows vanilla mercenary rates for your cultural era.
-- **Reward:** opinion of you, which the recipient always accepts, or a favor hook, which the recipient can refuse. A refusal refunds the gold.
+- **Reward:** opinion of you, or a favor hook. The hook is available only when the recipient agrees to owe you one.
 - **Risk:** the enemy war leader dislikes you. They can declare a Reparations War on you once to demand gold and prestige.
 
 The full rules, with references to the vanilla files, are in [docs/info/interaction_rules.md](docs/info/interaction_rules.md).
