@@ -43,11 +43,11 @@ One men-at-arms stack is 100 soldiers. One siege stack is 10 engines. Pikemen (`
 | Era | Infantry | Ranged | Cavalry | Siege |
 |---|---|---|---|---|
 | Tribal | light footmen | bowmen | light horsemen | onager |
-| Early medieval | armored footmen | bowmen | light horsemen | mangonel |
+| Early medieval | armored footmen | bowmen | light horsemen | onager |
 | High medieval | armored footmen | crossbowmen | light horsemen | trebuchet |
-| Late medieval | armored footmen | crossbowmen | armored horsemen | bombard |
+| Late medieval | armored footmen | crossbowmen | armored horsemen | trebuchet |
 
-Both qualities use vanilla mercenary prices. Professional price: half the vanilla recruit cost of every stack, with no separate upkeep, as a mercenary company charges for its men-at-arms. Levies price: 7.2 gold per 100 levies, which is 60% of the vanilla rate for mercenary levies. At the full rate, levies cost almost as much as professional troops. Both are rounded to the nearest 50.
+The prices are fixed numbers in the mod. They were calculated once from vanilla mercenary prices and rounded to the nearest 50. Professional price: half the vanilla recruit cost of every stack, with no separate upkeep, as a mercenary company charges for its men-at-arms. Levies price: 7.2 gold per 100 levies, which is 60% of the vanilla rate for mercenary levies. At the full rate, levies cost almost as much as professional troops. Siege engines are the cheapest type, the onager, until the high medieval era, which uses the trebuchet.
 
 | Quality and era | Small | Medium | Large | Huge |
 |---|---|---|---|---|
@@ -59,18 +59,18 @@ Both qualities use vanilla mercenary prices. Professional price: half the vanill
 
 | Rule | Mod file | Vanilla reference |
 |---|---|---|
-| Men-at-arms and siege costs | `script_values/oma_script_values.txt` (`oma_aid_professional_cost_value`) | `script_values/00_men_at_arms_values.txt:9-98`, `defines/00_defines.txt:1329` (`MAA_COST_RATIO`) |
-| Levy cost | `script_values/oma_script_values.txt` (`oma_aid_levies_cost_value`) | `defines/00_defines.txt:1328` (`LEVY_COST_PER_100_SOLDIERS`, 60% of it) |
+| Price table | `script_values/oma_script_values.txt` (`oma_aid_gold_cost_value`) | `script_values/00_men_at_arms_values.txt:9-98`, `defines/00_defines.txt:1328-1329` (`LEVY_COST_PER_100_SOLDIERS`, `MAA_COST_RATIO`) |
 | Gold taken on send | `oma_interactions.txt` (`cost`) | `character_interactions/_character_interactions.info:520` |
 | Gold given back on refusal | `oma_interactions.txt` (`on_decline`) | `character_interactions/00_religious_interactions.txt:4789` (piety refund) |
 
 ## Reward band
 
-The reward follows the gold paid, so cheap levies cannot buy the same reward as professionals. The price sets a band, and the band sets the opinion, the enemy penalty and the acceptance bonus.
+The reward follows the gold paid, so cheap levies cannot buy the same reward as professionals. Band 0 exists so that Small Levies (50 gold) give less than Small Professional (100 gold or more). The price sets a band, and the band sets the opinion, the enemy penalty and the acceptance bonus.
 
 | Band | Price | Opinion reward | Enemy war leader | Acceptance bonus |
 |---|---|---|---|---|
-| 1 | under 200 | +15 | −10 | +15 |
+| 0 | under 100 | +10 | −5 | +10 |
+| 1 | 100 to 199 | +15 | −10 | +15 |
 | 2 | 200 to 599 | +30 | −20 | +30 |
 | 3 | 600 to 1,199 | +45 | −30 | +45 |
 | 4 | 1,200 or more | +60 | −40 | +60 |

@@ -1,47 +1,63 @@
 ﻿# All values read the option flags of oma_offer_military_aid_interaction, so they are valid only inside it.
 
-# Size in stacks of 100 soldiers.
-oma_aid_stacks_value = {
-	value = 10
+oma_aid_soldiers_value = {
+	value = 1000
 	if = {
 		limit = { scope:oma_medium = yes }
-		value = 30
+		value = 3000
 	}
 	else_if = {
 		limit = { scope:oma_large = yes }
-		value = 50
+		value = 5000
 	}
 	else_if = {
 		limit = { scope:oma_huge = yes }
-		value = 100
+		value = 10000
 	}
 }
 
-oma_aid_soldiers_value = {
-	value = oma_aid_stacks_value
-	multiply = 100
-}
-
+# Professional stacks of 100 soldiers: infantry and pikemen 20% each, ranged and cavalry 30% each.
 oma_aid_infantry_stacks_value = {
-	value = oma_aid_stacks_value
-	multiply = 0.2
+	value = 2
+	if = {
+		limit = { scope:oma_medium = yes }
+		value = 6
+	}
+	else_if = {
+		limit = { scope:oma_large = yes }
+		value = 10
+	}
+	else_if = {
+		limit = { scope:oma_huge = yes }
+		value = 20
+	}
 }
 
 oma_aid_pikemen_stacks_value = {
-	value = oma_aid_stacks_value
-	multiply = 0.2
+	value = oma_aid_infantry_stacks_value
 }
 
 oma_aid_ranged_stacks_value = {
-	value = oma_aid_stacks_value
-	multiply = 0.3
+	value = 3
+	if = {
+		limit = { scope:oma_medium = yes }
+		value = 9
+	}
+	else_if = {
+		limit = { scope:oma_large = yes }
+		value = 15
+	}
+	else_if = {
+		limit = { scope:oma_huge = yes }
+		value = 30
+	}
 }
 
 oma_aid_cavalry_stacks_value = {
-	value = oma_aid_stacks_value
-	multiply = 0.3
+	value = oma_aid_ranged_stacks_value
 }
 
+# Stacks of 10 engines.
 oma_aid_siege_stacks_value = {
 	value = 1
 	if = {
@@ -58,114 +74,98 @@ oma_aid_siege_stacks_value = {
 	}
 }
 
-# Per-stack recruit costs follow the era composition of oma_spawn_aid_army_effect.
-oma_aid_infantry_stack_cost_value = {
-	if = {
-		limit = {
-			scope:actor.culture = { has_cultural_era_or_later = culture_era_early_medieval }
-		}
-		value = heavy_infantry_recruitment_cost
-	}
-	else = {
-		value = skirmisher_recruitment_cost
-	}
-}
-
-oma_aid_ranged_stack_cost_value = {
-	if = {
-		limit = {
-			scope:actor.culture = { has_cultural_era_or_later = culture_era_high_medieval }
-		}
-		value = crossbowmen_recruitment_cost
-	}
-	else = {
-		value = bowmen_recruitment_cost
-	}
-}
-
-oma_aid_cavalry_stack_cost_value = {
-	if = {
-		limit = {
-			scope:actor.culture = { has_cultural_era_or_later = culture_era_late_medieval }
-		}
-		value = heavy_cavalry_recruitment_cost
-	}
-	else = {
-		value = light_cavalry_recruitment_cost
-	}
-}
-
-oma_aid_siege_stack_cost_value = {
-	if = {
-		limit = {
-			scope:actor.culture = { has_cultural_era_or_later = culture_era_late_medieval }
-		}
-		value = bombard_recruitment_cost
-	}
-	else_if = {
-		limit = {
-			scope:actor.culture = { has_cultural_era_or_later = culture_era_high_medieval }
-		}
-		value = trebuchet_recruitment_cost
-	}
-	else_if = {
-		limit = {
-			scope:actor.culture = { has_cultural_era_or_later = culture_era_early_medieval }
-		}
-		value = mangonel_recruitment_cost
-	}
-	else = {
-		value = onager_recruitment_cost
-	}
-}
-
-# A vanilla mercenary company charges half the recruit cost of its men-at-arms (MAA_COST_RATIO in defines) and no separate upkeep.
-oma_aid_professional_cost_value = {
-	value = {
-		value = oma_aid_infantry_stacks_value
-		multiply = oma_aid_infantry_stack_cost_value
-	}
-	add = {
-		value = oma_aid_pikemen_stacks_value
-		multiply = pikemen_recruitment_cost
-	}
-	add = {
-		value = oma_aid_ranged_stacks_value
-		multiply = oma_aid_ranged_stack_cost_value
-	}
-	add = {
-		value = oma_aid_cavalry_stacks_value
-		multiply = oma_aid_cavalry_stack_cost_value
-	}
-	add = {
-		value = oma_aid_siege_stacks_value
-		multiply = oma_aid_siege_stack_cost_value
-	}
-	multiply = 0.5
-}
-
-# 60% of the vanilla mercenary levy rate of 12 gold per 100 levies (LEVY_COST_PER_100_SOLDIERS in defines): at the full rate, levies cost almost as much as mercenary men-at-arms, so no one would pick them.
-oma_aid_levies_cost_value = {
-	value = oma_aid_stacks_value
-	multiply = 7.2
-}
-
+# Prices are vanilla mercenary rates for these armies, rounded to 50: half the men-at-arms recruit cost (MAA_COST_RATIO in defines), and 60% of the levy rate (LEVY_COST_PER_100_SOLDIERS), because at the full rate levies cost almost as much as professionals. Recompute them when the army make-up changes.
 oma_aid_gold_cost_value = {
 	if = {
 		limit = { scope:oma_levies = yes }
-		value = oma_aid_levies_cost_value
+		value = 50
+		if = {
+			limit = { scope:oma_medium = yes }
+			value = 200
+		}
+		else_if = {
+			limit = { scope:oma_large = yes }
+			value = 350
+		}
+		else_if = {
+			limit = { scope:oma_huge = yes }
+			value = 700
+		}
+	}
+	else_if = {
+		limit = {
+			scope:actor.culture = { has_cultural_era_or_later = culture_era_late_medieval }
+		}
+		value = 200
+		if = {
+			limit = { scope:oma_medium = yes }
+			value = 650
+		}
+		else_if = {
+			limit = { scope:oma_large = yes }
+			value = 1050
+		}
+		else_if = {
+			limit = { scope:oma_huge = yes }
+			value = 2050
+		}
+	}
+	else_if = {
+		limit = {
+			scope:actor.culture = { has_cultural_era_or_later = culture_era_high_medieval }
+		}
+		value = 150
+		if = {
+			limit = { scope:oma_medium = yes }
+			value = 450
+		}
+		else_if = {
+			limit = { scope:oma_large = yes }
+			value = 800
+		}
+		else_if = {
+			limit = { scope:oma_huge = yes }
+			value = 1550
+		}
+	}
+	else_if = {
+		limit = {
+			scope:actor.culture = { has_cultural_era_or_later = culture_era_early_medieval }
+		}
+		value = 150
+		if = {
+			limit = { scope:oma_medium = yes }
+			value = 400
+		}
+		else_if = {
+			limit = { scope:oma_large = yes }
+			value = 700
+		}
+		else_if = {
+			limit = { scope:oma_huge = yes }
+			value = 1350
+		}
 	}
 	else = {
-		value = oma_aid_professional_cost_value
+		value = 100
+		if = {
+			limit = { scope:oma_medium = yes }
+			value = 350
+		}
+		else_if = {
+			limit = { scope:oma_large = yes }
+			value = 600
+		}
+		else_if = {
+			limit = { scope:oma_huge = yes }
+			value = 1200
+		}
 	}
-	divide = 50
-	round = yes
-	multiply = 50
 }
 
 # The reward follows the gold paid, so cheap levies cannot buy the same opinion or hook as professionals.
 oma_aid_reward_band_value = {
-	value = 1
+	value = 0
 	if = {
 		limit = { oma_aid_gold_cost_value >= 1200 }
 		value = 4
@@ -178,19 +178,26 @@ oma_aid_reward_band_value = {
 		limit = { oma_aid_gold_cost_value >= 200 }
 		value = 2
 	}
+	else_if = {
+		limit = { oma_aid_gold_cost_value >= 100 }
+		value = 1
+	}
 }
 
 oma_aid_opinion_value = {
 	value = oma_aid_reward_band_value
 	multiply = 15
+	min = 10
 }
 
 oma_aid_enemy_opinion_value = {
 	value = oma_aid_reward_band_value
 	multiply = -10
+	max = -5
 }
 
 oma_aid_ai_reward_value = {
 	value = oma_aid_reward_band_value
 	multiply = 15
+	min = 10
 }

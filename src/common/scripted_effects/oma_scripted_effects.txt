@@ -60,7 +60,7 @@ oma_spawn_aid_army_effect = {
 				stacks = oma_aid_cavalry_stacks_value
 			}
 			men_at_arms = {
-				type = bombard
+				type = trebuchet
 				stacks = oma_aid_siege_stacks_value
 			}
 			location = capital_province
@@ -122,7 +122,7 @@ oma_spawn_aid_army_effect = {
 				stacks = oma_aid_cavalry_stacks_value
 			}
 			men_at_arms = {
-				type = mangonel
+				type = onager
 				stacks = oma_aid_siege_stacks_value
 			}
 			location = capital_province
