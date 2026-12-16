@@ -154,11 +154,7 @@ oma_send_aid_effect = {
 			modifier = oma_funded_enemy_opinion
 			opinion = oma_aid_enemy_opinion_value
 		}
-		custom_description = {
-			text = oma_funded_enemy_cb_granted_tt
-			subject = scope:oma_enemy_leader
-			object = scope:actor
-		}
+		custom_tooltip = oma_funded_enemy_cb_granted_tt
 	}
 	stress_impact = {
 		generous = minor_stress_impact_loss
