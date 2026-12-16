@@ -1,0 +1,177 @@
+﻿oma_offer_military_aid_interaction = {
+	category = interaction_category_diplomacy
+	icon = icon_gold
+	desc = oma_offer_military_aid_interaction_desc
+	greeting = positive
+	notification_text = oma_offer_military_aid_interaction_notification
+	popup_on_receive = yes
+	pause_on_receive = yes
+
+	is_available = {
+		is_ai = no
+	}
+
+	# is_at_war_with also covers a war where the actor is only an ally of the recipient's enemy.
+	is_shown = {
+		scope:recipient = {
+			this != scope:actor
+			is_landed = yes
+			is_at_war = yes
+			NOT = { is_at_war_with = scope:actor }
+		}
+	}
+
+	can_send = {
+		custom_tooltip = {
+			text = interactions_general.tt.must_select_one_option
+			oma_aid_tier_selected_trigger = yes
+		}
+	}
+
+	send_options_exclusive = no
+
+	send_option = {
+		flag = oma_small
+		localization = oma_aid_small
+		current_description = oma_aid_small_desc
+		starts_enabled = { always = yes }
+		is_valid = {
+			custom_tooltip = {
+				text = interactions_general.tt.only_one_request
+				all_false = {
+					scope:oma_medium = yes
+					scope:oma_large = yes
+				}
+			}
+		}
+	}
+
+	send_option = {
+		flag = oma_medium
+		localization = oma_aid_medium
+		current_description = oma_aid_medium_desc
+		is_valid = {
+			custom_tooltip = {
+				text = interactions_general.tt.only_one_request
+				all_false = {
+					scope:oma_small = yes
+					scope:oma_large = yes
+				}
+			}
+		}
+	}
+
+	send_option = {
+		flag = oma_large
+		localization = oma_aid_large
+		current_description = oma_aid_large_desc
+		is_valid = {
+			custom_tooltip = {
+				text = interactions_general.tt.only_one_request
+				all_false = {
+					scope:oma_small = yes
+					scope:oma_medium = yes
+				}
+			}
+		}
+	}
+
+	send_option = {
+		flag = oma_hook
+		localization = oma_aid_hook
+		current_description = oma_aid_hook_desc
+		is_valid = {
+			scope:actor = {
+				can_add_hook = {
+					target = scope:recipient
+					type = favor_hook
+				}
+			}
+		}
+	}
+
+	auto_accept = {
+		NOT = { scope:oma_hook = yes }
+	}
+
+	cost = {
+		gold = oma_aid_gold_cost_value
+	}
+
+	on_accept = {
+		oma_save_aid_war_effect = yes
+		scope:recipient = { oma_spawn_aid_army_effect = yes }
+		if = {
+			limit = { scope:oma_hook = yes }
+			scope:actor = {
+				add_hook = {
+					target = scope:recipient
+					type = favor_hook
+				}
+			}
+		}
+		else = {
+			scope:recipient = {
+				add_opinion = {
+					target = scope:actor
+					modifier = oma_military_aid_opinion
+					opinion = oma_aid_opinion_value
+				}
+			}
+		}
+		scope:oma_enemy_leader = {
+			add_opinion = {
+				target = scope:actor
+				modifier = oma_funded_enemy_opinion
+				opinion = oma_aid_enemy_opinion_value
+			}
+		}
+		scope:actor = {
+			stress_impact = {
+				generous = minor_stress_impact_loss
+				compassionate = minor_stress_impact_loss
+				greedy = minor_stress_impact_gain
+				callous = minor_stress_impact_gain
+			}
+		}
+	}
+
+	# The cost is paid on send, so a refused offer gives the gold back.
+	on_decline = {
+		scope:actor = { add_gold = oma_aid_gold_cost_value }
+	}
+
+	ai_accept = {
+		base = -50
+		modifier = {
+			add = oma_aid_ai_tier_value
+			desc = OMA_AI_ARMY_SIZE_REASON
+		}
+		modifier = {
+			add = 30
+			any_character_war = { oma_recipient_losing_war_trigger = yes }
+			desc = OMA_AI_LOSING_WAR_REASON
+		}
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 1.0
+			desc = AI_OPINION_REASON
+		}
+		modifier = {
+			add = 20
+			has_trait = greedy
+			desc = OMA_AI_GREEDY_REASON
+		}
+		modifier = {
+			add = -20
+			has_trait = paranoid
+			desc = OMA_AI_PARANOID_REASON
+		}
+		modifier = {
+			add = -30
+			has_trait = arrogant
+			desc = OMA_AI_ARROGANT_REASON
+		}
+	}
+}

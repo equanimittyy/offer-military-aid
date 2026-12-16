@@ -16,6 +16,8 @@ The mod uses this pattern. The three tier options exclude each other, and the ho
 
 - `cost` can read option flags. `common/character_interactions/00_character_interactions.txt` adds influence only when `scope:influence_send_option = yes`. The mod sets the gold cost from the selected tier the same way.
 - `auto_accept` accepts a trigger that reads an option flag. `common/character_interactions/00_alliance.txt` auto-accepts when `scope:hook = yes`. The mod auto-accepts when the hook option is not selected.
+- The engine takes the `cost` when the interaction is sent, not when it is accepted (`_character_interactions.info`). A refused interaction keeps the payment unless `on_decline` gives it back. Vanilla refunds piety this way in `common/character_interactions/00_religious_interactions.txt`.
+- `can_add_hook = { target = ... type = favor_hook }` checks whether a hook can be added. Vanilla uses it in `common/character_interactions/00_prison_interactions.txt`.
 
 ## Army bound to a war
 
@@ -28,3 +30,8 @@ Other `spawn_army` parameters used in vanilla: `men_at_arms` (with `type` and `s
 - Era trigger: `has_cultural_era_or_later = <era>`, run in culture scope.
 - Era keys: `culture_era_tribal`, `culture_era_early_medieval`, `culture_era_high_medieval`, `culture_era_late_medieval`.
 - Generic men-at-arms types (`common/men_at_arms_types/00_maa_types.txt`): `light_footmen`, `bowmen`, `light_horsemen`, `pikemen_unit`, `armored_footmen`, `armored_horsemen`, `crossbowmen`, `handgunners`, plus siege types. Cultural and regional types are in the other files of that folder.
+- One men-at-arms stack is 100 soldiers (`stack = 100` in `00_maa_types.txt`).
+
+## Stress effects
+
+Vanilla 1.20 has two stress effects: `stress_impact` and `stress_and_fulfillment_impact`. Both take trait keys mapped to stress values. `ck3-tiger` 1.19 does not know `stress_and_fulfillment_impact` and reports it as an error, so the mod uses `stress_impact`.

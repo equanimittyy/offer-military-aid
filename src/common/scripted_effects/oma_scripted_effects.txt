@@ -1,0 +1,120 @@
+﻿# The war leader's war is preferred so the army fights where the recipient sets the war goal.
+oma_save_aid_war_effect = {
+	scope:recipient = {
+		if = {
+			limit = {
+				any_character_war = { is_war_leader = scope:recipient }
+			}
+			random_character_war = {
+				limit = { is_war_leader = scope:recipient }
+				save_scope_as = oma_war
+			}
+		}
+		else = {
+			random_character_war = { save_scope_as = oma_war }
+		}
+	}
+	scope:oma_war = {
+		if = {
+			limit = { is_attacker = scope:recipient }
+			primary_defender = { save_scope_as = oma_enemy_leader }
+		}
+		else = {
+			primary_attacker = { save_scope_as = oma_enemy_leader }
+		}
+	}
+}
+
+# Run in the recipient's scope: spawn_army gives the army to the scope that runs it.
+# `war` disbands the army when scope:oma_war ends.
+oma_spawn_aid_army_effect = {
+	if = {
+		limit = {
+			scope:actor.culture = { has_cultural_era_or_later = culture_era_late_medieval }
+		}
+		spawn_army = {
+			men_at_arms = {
+				type = armored_footmen
+				stacks = oma_aid_tier_value
+			}
+			men_at_arms = {
+				type = crossbowmen
+				stacks = oma_aid_tier_value
+			}
+			men_at_arms = {
+				type = armored_horsemen
+				stacks = oma_aid_tier_value
+			}
+			location = capital_province
+			war = scope:oma_war
+			inheritable = no
+			name = oma_aid_army_name
+		}
+	}
+	else_if = {
+		limit = {
+			scope:actor.culture = { has_cultural_era_or_later = culture_era_high_medieval }
+		}
+		spawn_army = {
+			men_at_arms = {
+				type = armored_footmen
+				stacks = oma_aid_tier_value
+			}
+			men_at_arms = {
+				type = crossbowmen
+				stacks = oma_aid_tier_value
+			}
+			men_at_arms = {
+				type = light_horsemen
+				stacks = oma_aid_tier_value
+			}
+			location = capital_province
+			war = scope:oma_war
+			inheritable = no
+			name = oma_aid_army_name
+		}
+	}
+	else_if = {
+		limit = {
+			scope:actor.culture = { has_cultural_era_or_later = culture_era_early_medieval }
+		}
+		spawn_army = {
+			men_at_arms = {
+				type = armored_footmen
+				stacks = oma_aid_tier_value
+			}
+			men_at_arms = {
+				type = bowmen
+				stacks = oma_aid_tier_value
+			}
+			men_at_arms = {
+				type = light_horsemen
+				stacks = oma_aid_tier_value
+			}
+			location = capital_province
+			war = scope:oma_war
+			inheritable = no
+			name = oma_aid_army_name
+		}
+	}
+	else = {
+		spawn_army = {
+			men_at_arms = {
+				type = light_footmen
+				stacks = oma_aid_tier_value
+			}
+			men_at_arms = {
+				type = bowmen
+				stacks = oma_aid_tier_value
+			}
+			men_at_arms = {
+				type = light_horsemen
+				stacks = oma_aid_tier_value
+			}
+			location = capital_province
+			war = scope:oma_war
+			inheritable = no
+			name = oma_aid_army_name
+		}
+	}
+}

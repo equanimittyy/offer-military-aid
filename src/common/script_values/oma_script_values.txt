@@ -1,0 +1,40 @@
+﻿# All values read the tier flags of oma_offer_military_aid_interaction, so they are valid only inside it.
+
+oma_aid_tier_value = {
+	value = 1
+	if = {
+		limit = { scope:oma_medium = yes }
+		value = 2
+	}
+	else_if = {
+		limit = { scope:oma_large = yes }
+		value = 3
+	}
+}
+
+oma_aid_gold_cost_value = {
+	value = scope:actor.minor_gold_value
+	if = {
+		limit = { scope:oma_medium = yes }
+		value = scope:actor.medium_gold_value
+	}
+	else_if = {
+		limit = { scope:oma_large = yes }
+		value = scope:actor.major_gold_value
+	}
+}
+
+oma_aid_opinion_value = {
+	value = oma_aid_tier_value
+	multiply = 20
+}
+
+oma_aid_enemy_opinion_value = {
+	value = oma_aid_tier_value
+	multiply = -10
+}
+
+oma_aid_ai_tier_value = {
+	value = oma_aid_tier_value
+	multiply = 15
+}

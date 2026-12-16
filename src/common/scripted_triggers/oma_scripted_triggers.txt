@@ -1,0 +1,16 @@
+﻿oma_aid_tier_selected_trigger = {
+	OR = {
+		scope:oma_small = yes
+		scope:oma_medium = yes
+		scope:oma_large = yes
+	}
+}
+
+# War scope. A positive war score for the enemy side means the recipient is losing.
+oma_recipient_losing_war_trigger = {
+	trigger_if = {
+		limit = { is_attacker = scope:recipient }
+		defender_war_score >= 20
+	}
+	trigger_else = { attacker_war_score >= 20 }
+}

@@ -19,7 +19,7 @@ A Crusader Kings III (CK3) mod. The player pays gold to give a ruler at war an a
 The mod lives in a subfolder, so `docs/` and `.claude/` are never shipped to the Steam Workshop.
 
 ```
-offer_military_aid/                 # the mod root (descriptor.mod points here)
+src/                                # the mod root (descriptor.mod points here)
   descriptor.mod
   thumbnail.png
   common/
@@ -58,7 +58,14 @@ Numbers are placeholders until balance testing.
 
 ### Troop composition
 
-The composition follows the cultural era of the actor's culture (tribal, early medieval, high medieval, late medieval), checked with `has_cultural_era_or_later`. A later era replaces light troops with heavier types. Each tier and era pair maps to one scripted effect that calls `spawn_army`, so the table of compositions lives in one file.
+The composition follows the cultural era of the actor's culture (tribal, early medieval, high medieval, late medieval), checked with `has_cultural_era_or_later`. A later era replaces light troops with heavier types. Each era has three men-at-arms types, and the tier sets the stacks per type (1, 2 or 3). One scripted effect holds one `spawn_army` per era, so the table of compositions lives in one file.
+
+| Era | Infantry | Ranged | Cavalry |
+|---|---|---|---|
+| Tribal | `light_footmen` | `bowmen` | `light_horsemen` |
+| Early medieval | `armored_footmen` | `bowmen` | `light_horsemen` |
+| High medieval | `armored_footmen` | `crossbowmen` | `light_horsemen` |
+| Late medieval | `armored_footmen` | `crossbowmen` | `armored_horsemen` |
 
 The units use vanilla men-at-arms types (for example `light_footmen`, `armored_footmen`, `bowmen`, `crossbowmen`, `light_horsemen`, `armored_horsemen`), so vanilla balance and era innovations apply. Era scaling comes from the type choice, not from custom stats.
 
@@ -66,13 +73,14 @@ The units use vanilla men-at-arms types (for example `light_footmen`, `armored_f
 
 The army spawns with `spawn_army` at the recipient's capital, with `war = <selected war>` and `inheritable = no`. The `war` parameter disbands the army when that war ends, so the mod needs no on_action or polling.
 
-War selection: when the recipient fights more than one war, use the war where the recipient is the primary attacker or defender. If none, use the first war in which the player is not an enemy.
+War selection: when the recipient fights more than one war, use a war where the recipient is the war leader. If none, use any war of the recipient. The interaction is hidden when the recipient is at war with the player (`is_at_war_with`), so the player is never on the enemy side of the selected war.
 
 ### Reward
 
 - Opinion: a custom opinion modifier `oma_military_aid_opinion` with decay. `add_opinion` sets the value from the tier.
-- Hook: the actor gains a favor hook on the recipient (`add_hook = { type = favor_hook }`). Not valid when the actor already has a hook on the recipient.
+- Hook: the actor gains a favor hook on the recipient (`add_hook = { type = favor_hook }`). Not valid when vanilla `can_add_hook` fails for a favor hook on the recipient.
 - `auto_accept` is true only when the opinion option is picked.
+- The `cost` block takes the gold when the interaction is sent. When the recipient refuses a hook offer, `on_decline` gives the gold back, as vanilla does with piety costs.
 - AI acceptance for the hook (`ai_accept`) weighs: tier size, how badly the recipient is losing the war (war score), opinion of the actor, and personality traits (greedy, paranoid, proud).
 
 ### Side effects
@@ -96,7 +104,7 @@ The spike against the vanilla files settled the open risks. The results are in [
 - In-game check: launch with `-debug_mode`, then read `Documents/Paradox Interactive/Crusader Kings III/logs/error.log` for `oma_` entries.
 - Manual test cases:
   1. Opinion option: auto-accepted; gold leaves the actor; army spawns at the recipient's capital; opinion added.
-  2. Hook option: AI refuses at low weight and accepts at high weight; hook added only on accept; gold paid only on accept.
+  2. Hook option: AI refuses at low weight and accepts at high weight; hook added only on accept; gold refunded on decline.
   3. War ends (white peace, win, loss): army disbands.
   4. Recipient in two wars: army is tied to the expected war.
   5. Player on the enemy side: interaction not shown.
@@ -104,7 +112,7 @@ The spike against the vanilla files settled the open risks. The results are in [
 
 ## Steps
 
-1. Install the `ck3-tiger` binary from its GitHub releases into `/workspace/temp/tools/`.
+1. Install the `ck3-tiger` binary from its GitHub releases into `/workspace/temp/tools/`. Tiger reads the `clausewitz/` and `jomini/` folders beside `game/`, and the container mounts only `game/`. Lint against a stand-in root, `/workspace/temp/ck3root/`, that holds a `game` symlink to `/ck3/game` and two empty folders.
 2. Scaffold the mod folder and `descriptor.mod`.
 3. Script values, opinion modifiers and the era composition effects.
 4. Interaction, scripted triggers, side effects.

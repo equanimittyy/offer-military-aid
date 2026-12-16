@@ -1,0 +1,9 @@
+﻿oma_military_aid_opinion = {
+	monthly_change = 0.25
+	decaying = yes
+}
+
+oma_funded_enemy_opinion = {
+	monthly_change = 0.25
+	decaying = yes
+}
