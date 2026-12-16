@@ -221,3 +221,10 @@ oma_mark_aid_pending_effect = {
 		days = 61
 	}
 }
+
+# Run in the actor's scope.
+oma_refund_pending_aid_effect = {
+	save_scope_as = actor
+	add_gold = oma_aid_gold_cost_value
+	oma_clear_aid_choice_effect = yes
+}

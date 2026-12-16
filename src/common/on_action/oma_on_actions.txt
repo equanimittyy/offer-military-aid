@@ -20,6 +20,16 @@ on_war_transferred = {
 	on_actions = { oma_check_pending_aid }
 }
 
+# Fires just before the death, so the refund lands in the treasury that the heir inherits. After the death the scheduled check never fires and the engine drops the offer.
+on_death = {
+	on_actions = { oma_refund_pending_aid_on_death }
+}
+
+oma_refund_pending_aid_on_death = {
+	trigger = { has_variable = oma_aid_pending }
+	effect = { oma_refund_pending_aid_effect = yes }
+}
+
 # An ended war is destroyed only after this tick, so the check waits a day to see a pending offer for that war as invalid.
 oma_check_pending_aid = {
 	effect = {

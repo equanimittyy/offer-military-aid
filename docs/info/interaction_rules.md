@@ -26,7 +26,7 @@ The player makes three choices in order, in three windows. The war-picker window
 |---|---|---|---|
 | War-picker window (`oma_offer_military_aid_interaction`) | War | The player picks one war from a list, as in vanilla Offer to Join War. Only wars that the recipient leads can be picked. | `character_interactions/00_alliance.txt:2338` (`join_war_interaction`, `interface = interfere_in_war`) |
 | Event `oma_military_aid.0001` (`src/events/oma_military_aid_events.txt`) | Army: Tiny, Small, Medium, Large, or cancel | An army is unavailable when the player has less gold than its price. | `game/events/birth_events.txt:2282` (`show_as_unavailable`) |
-| Standard window (`oma_military_aid_reward_interaction`) | Reward: "Request nothing at all" (opinion, selected when the window opens) or "Request a weak hook" (favor hook), worded as vanilla `pay_treasury_debt_interaction`. Exactly one is selected. | The hook option is unavailable when the game cannot add a favor hook on the recipient. The offer cannot be sent when the recipient no longer leads the war. | `character_interactions/00_prison_interactions.txt:2202` (`can_add_hook`), `game/events/dlc/ep3/ep3_contract_events.txt:2184` (`open_interaction_window`) |
+| Standard window (`oma_military_aid_reward_interaction`) | Reward: "Request nothing at all" (opinion, selected when the window opens) or "Request a weak hook" (favor hook), worded as vanilla `pay_treasury_debt_interaction`. Exactly one is selected. | The hook option is unavailable when the game cannot add a favor hook on the recipient. The offer cannot be sent when the recipient no longer leads the war or holds no land. | `character_interactions/00_prison_interactions.txt:2202` (`can_add_hook`), `game/events/dlc/ep3/ep3_contract_events.txt:2184` (`open_interaction_window`) |
 
 The event stores the war, the recipient and the army on the player as variables for 7 days, then opens the reward window. The reward interaction is hidden (`hidden = yes`), so it never appears in the interaction menu, and closing its window ends the offer. Accepting or refusing the offer removes the variables; otherwise the next offer overwrites them, or they expire. Sending the offer removes the 7-day limit (see [Pending offer](#pending-offer)).
 
@@ -38,8 +38,9 @@ A sent offer is pending until the recipient answers. An AI recipient answers on 
 |---|---|
 | One at a time | The player cannot send a new offer while one is pending. The war picker shows the reason. |
 | Stored offer | Sending stores the war, the recipient and the army without an expiry date (`oma_mark_aid_pending_effect`). The answer reads them. |
-| Dropped offer | If the recipient can no longer accept the offer (the war ended, the recipient no longer leads it, or 60 days passed), the player gets the gold back and a letter from the recipient (events `oma_military_aid.0102` and `oma_military_aid.0103`). |
+| Dropped offer | If the recipient can no longer accept the offer (the war ended, the recipient no longer leads it or holds no land, or 60 days passed), the player gets the gold back and a letter from the recipient (events `oma_military_aid.0102` and `oma_military_aid.0103`). |
 | When the check runs | One day after any war ends or passes to a new defender (`common/on_action/oma_on_actions.txt`), and 61 days after sending. |
+| Player dies | The gold is refunded just before the death, so the heir inherits it. No letter is sent. |
 
 ## Cost
 

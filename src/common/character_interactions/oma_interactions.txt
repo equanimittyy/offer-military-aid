@@ -69,6 +69,10 @@ oma_military_aid_reward_interaction = {
 
 	can_send = {
 		custom_tooltip = {
+			text = oma_aid_recipient_landless_tt
+			scope:recipient = { is_landed = yes }
+		}
+		custom_tooltip = {
 			text = oma_aid_war_over_tt
 			scope:actor.var:oma_aid_war ?= { is_war_leader = scope:recipient }
 		}

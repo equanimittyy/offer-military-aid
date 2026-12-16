@@ -24,6 +24,7 @@
  OMA_AI_GREEDY_REASON:0 "[recipient.GetShortUIName|U] [CharAreIs( recipient )] [GetTrait('greedy').GetName( recipient.Self )]: $VALUE|=+0$"
  OMA_AI_PARANOID_REASON:0 "[recipient.GetShortUIName|U] [CharAreIs( recipient )] [GetTrait('paranoid').GetName( recipient.Self )]: $VALUE|=+0$"
  OMA_AI_ARROGANT_REASON:0 "[recipient.GetShortUIName|U] [CharAreIs( recipient )] [GetTrait('arrogant').GetName( recipient.Self )]: $VALUE|=+0$"
+ oma_aid_recipient_landless_tt:0 "[recipient.GetShortUIName|U] holds no land where the [army|E] can gather"
  oma_aid_war_over_tt:0 "[recipient.GetShortUIName|U] no longer leads this [war|E]"
  oma_military_aid.0001.t:0 "Military Aid"
  oma_military_aid.0001.desc:0 "[recipient.GetShortUINamePossessive] war, the [target.GetName], is not [recipient.GetHerHis] concern alone. [recipient.GetHerHis|U] victory holds strategic value for my realm.\n\n"

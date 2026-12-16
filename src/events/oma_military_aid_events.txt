@@ -114,7 +114,6 @@ oma_military_aid.0102 = {
 	}
 
 	immediate = {
-		save_scope_as = actor
 		var:oma_aid_recipient = { save_scope_as = recipient }
 		if = {
 			limit = {
@@ -123,8 +122,7 @@ oma_military_aid.0102 = {
 					NOT = { var:oma_aid_war ?= { is_war_leader = scope:recipient } }
 				}
 			}
-			add_gold = oma_aid_gold_cost_value
-			oma_clear_aid_choice_effect = yes
+			oma_refund_pending_aid_effect = yes
 			trigger_event = oma_military_aid.0103
 		}
 	}
