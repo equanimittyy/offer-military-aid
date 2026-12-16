@@ -6,7 +6,7 @@
  oma_aid_medium_desc:0 "Send 5,000 [men_at_arms|E] and 30 [siege_weapons|E]"
  oma_aid_large_desc:0 "Send 10,000 [men_at_arms|E] and 40 [siege_weapons|E]"
  oma_aid_army_name:0 "Hired Aid"
- oma_aid_choose_next_tt:0 "You choose the size of the [army|E] and your reward next"
+ oma_aid_choose_next_tt:0 "You will choose how much military aid to pledge"
  oma_military_aid_reward_interaction:0 "Offer Military Aid"
  oma_military_aid_reward_interaction_desc:0 "Choose your reward for the [army|E]: [opinion|E], or a [hook|E] that [recipient.GetShortUIName] may refuse\n\n#weak The [army|E] disbands when the [war|E] ends#!"
  oma_offer_military_aid_interaction_notification:0 "I have hired soldiers to fight in your war, if you will have them."
