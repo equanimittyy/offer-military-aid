@@ -1,3 +1,5 @@
 @echo off
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0dist.ps1" %*
-exit /b %ERRORLEVEL%
+set "code=%ERRORLEVEL%"
+pause
+exit /b %code%
