@@ -2,7 +2,7 @@
 	category = interaction_category_diplomacy
 	interface = interfere_in_war
 	special_interaction = interfere_in_war_interaction
-	icon = icon_gold
+	icon = sponsor_war_interaction
 	desc = oma_offer_military_aid_interaction_desc
 	greeting = positive
 	notification_text = oma_offer_military_aid_interaction_notification
