@@ -106,8 +106,27 @@ These happen when the recipient accepts.
 | Opinion reward: recipient's opinion of the player | By army, fades to 0 over 10 years | See [Rewards](#rewards) |
 | Hook reward: player gets a favor hook on the recipient | Weak hook, expires after 10 years | `hook_types/00_hook_types.txt:16` (`favor_hook`) |
 | Enemy war leader's opinion of the player | By army, fades to 0 over 10 years | See [Rewards](#rewards) |
+| Enemy war leader gains a casus belli on the player | See [Casus belli](#casus-belli) | `casus_belli_types/09_mpo_wars.txt:2489` (`humiliation_cb`) |
 | Player stress | Generous or compassionate: less stress. Greedy or callous: more stress. Minor amounts. | `character_interactions/00_gift.txt:198` (same traits pattern) |
 
 ## Which war
 
 The army joins the war that the player picks, which the recipient leads. The "enemy war leader" is the leader of the other side in that war. If the recipient leads no war, no war can be picked and the interaction cannot be sent.
+
+## Casus belli
+
+When the recipient accepts, the enemy war leader gains the casus belli `oma_funded_enemy_cb` against the player. It is in `casus_belli_types/oma_casus_belli_types.txt` and copies the vanilla humiliation war (`casus_belli_types/09_mpo_wars.txt:2489`) without its nomad rules.
+
+| Rule | Value |
+|---|---|
+| Valid while | The enemy war leader has the "Funded My Enemy" opinion of the player (10 years). Declaring the war does not remove the opinion. |
+| Uses | One. Declaring adds the player to the `oma_used_funded_enemy_cb` list of the enemy war leader. New aid against the same enemy war leader removes the player from that list, so the CB is available again. |
+| Cooldown | 5 years against the same player, counted from the declaration. New aid does not shorten it. Other targets are not affected. |
+| One war at a time | An enemy war leader who is already the attacker in a war with this casus belli cannot declare a second one. |
+| AI reach | Any target. The AI is not limited to neighbors. |
+| Group | `humiliation`. The vanilla group rules apply, so for example a theocracy gets no casus belli (`casus_belli_groups/00_casus_belli_groups.txt:219`). |
+| Declaration cost | 75 prestige, scaled by `common_cb_prestige_cost_multiplier` |
+| Attacker wins | The player pays the attacker the player's `medium_gold_value` (6 months of income, capped by era). The player loses major prestige, and the attacker gains major prestige. |
+| White peace | The attacker loses minor prestige. |
+| Player wins | The attacker pays reparations and loses major prestige, as in the vanilla humiliation war. |
+

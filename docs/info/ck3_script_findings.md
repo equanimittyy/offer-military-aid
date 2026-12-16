@@ -35,3 +35,8 @@ Other `spawn_army` parameters used in vanilla: `men_at_arms` (with `type` and `s
 ## Stress effects
 
 Vanilla 1.20 has two stress effects: `stress_impact` and `stress_and_fulfillment_impact`. Both take trait keys mapped to stress values. `ck3-tiger` 1.19 does not know `stress_and_fulfillment_impact` and reports it as an error, so the mod uses `stress_impact`.
+
+## Known ck3-tiger false positive
+
+`ck3-tiger` 1.19 reports `on_declared_war expects scope:target_character to be set` for every casus belli that calls the vanilla `on_declared_war` effect. It reports the same warning for 119 vanilla casus belli types, so the warning comes from the depth of its scope analysis, not from the mod. The mod keeps the call for parity with vanilla.
+

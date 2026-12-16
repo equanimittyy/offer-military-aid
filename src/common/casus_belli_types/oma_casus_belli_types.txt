@@ -1,0 +1,202 @@
+﻿# Granted by oma_offer_military_aid_interaction: the enemy war leader can humiliate the player while the oma_funded_enemy_opinion grudge lasts.
+# The CB is used once: declaring adds the defender to oma_used_funded_enemy_cb, and new aid clears that entry. The opinion stays, so declaring does not make the attacker like the defender more.
+# Declaring also adds the defender to oma_funded_enemy_cb_cooldown for 5 years, which new aid does not clear, so repeated aid cannot chain retaliation wars.
+# Based on vanilla humiliation_cb without its nomad rules.
+oma_funded_enemy_cb = {
+	icon = humiliation_cb
+	group = humiliation
+
+	target_titles = none
+	allow_hostages = no
+
+	allowed_for_character = {
+		is_landed = yes
+		NOT = {
+			any_character_war = {
+				using_cb = oma_funded_enemy_cb
+				primary_attacker = root
+			}
+		}
+	}
+
+	allowed_against_character = {
+		scope:attacker = {
+			has_opinion_modifier = {
+				target = scope:defender
+				modifier = oma_funded_enemy_opinion
+			}
+			trigger_if = {
+				limit = { has_variable_list = oma_funded_enemy_cb_cooldown }
+				NOT = {
+					is_target_in_variable_list = {
+						name = oma_funded_enemy_cb_cooldown
+						target = scope:defender
+					}
+				}
+			}
+			trigger_if = {
+				limit = { has_variable_list = oma_used_funded_enemy_cb }
+				NOT = {
+					is_target_in_variable_list = {
+						name = oma_used_funded_enemy_cb
+						target = scope:defender
+					}
+				}
+			}
+		}
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = 75
+				desc = CB_BASE_COST
+			}
+			multiply = common_cb_prestige_cost_multiplier
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+		scope:attacker = {
+			add_to_variable_list = {
+				name = oma_used_funded_enemy_cb
+				target = scope:defender
+			}
+			add_to_variable_list = {
+				name = oma_funded_enemy_cb_cooldown
+				target = scope:defender
+				years = 5
+			}
+		}
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = oma_funded_enemy_cb_victory_desc_attacker
+			}
+			desc = oma_funded_enemy_cb_victory_desc
+		}
+	}
+
+	on_victory = {
+		on_victory_effect = yes
+
+		scope:defender = {
+			pay_short_term_gold = {
+				target = scope:attacker
+				gold = scope:defender.medium_gold_value
+			}
+			add_prestige = major_prestige_loss
+		}
+		scope:attacker = {
+			add_prestige = major_prestige_gain
+		}
+
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = medium_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = oma_funded_enemy_cb_white_peace_desc_defender
+			}
+			desc = oma_funded_enemy_cb_white_peace_desc
+		}
+	}
+
+	on_white_peace = {
+		on_white_peace_effect = yes
+
+		scope:attacker = {
+			add_prestige = {
+				value = minor_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = medium_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = oma_funded_enemy_cb_defeat_desc_defender
+			}
+			desc = oma_funded_enemy_cb_defeat_desc
+		}
+	}
+
+	on_defeat = {
+		on_defeat_aggressive_war_effect = yes
+
+		scope:defender = {
+			add_prestige_war_defender_effect = {
+				PRESTIGE_VALUE = medium_prestige_value
+			}
+		}
+
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = {
+				GOLD_VALUE = 3
+			}
+			add_prestige = {
+				value = major_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:defender
+			FAME_BASE = medium_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	transfer_behavior = transfer
+
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "OMA_FUNDED_ENEMY_WAR_NAME"
+	war_name_base = "OMA_FUNDED_ENEMY_WAR_NAME_BASE"
+	cb_name = "OMA_FUNDED_ENEMY_CB_NAME"
+
+	interface_priority = 79
+
+	attacker_wargoal_percentage = 0.8
+
+	max_defender_score_from_battles = 150
+	max_attacker_score_from_battles = 150
+
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+
+	ai_score = {
+		value = {
+			value = 25
+			multiply = scope:attacker.ai_boldness
+		}
+	}
+}

@@ -154,6 +154,13 @@
 			}
 		}
 		scope:oma_enemy_leader = {
+			if = {
+				limit = { has_variable_list = oma_used_funded_enemy_cb }
+				remove_list_variable = {
+					name = oma_used_funded_enemy_cb
+					target = scope:actor
+				}
+			}
 			add_opinion = {
 				target = scope:actor
 				modifier = oma_funded_enemy_opinion
