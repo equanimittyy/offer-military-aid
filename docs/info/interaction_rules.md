@@ -88,11 +88,11 @@ With the hook reward, the recipient decides from the total of the factors below.
 
 | Factor | Value | Vanilla reference |
 |---|---|---|
-| Base: owing a favor | −50 | — |
+| Base: owing a favor | −100 | — |
 | Size of the army | See [Rewards](#rewards) | — |
 | Losing the picked war (enemy war score 25 or more) | +50 | `scripted_triggers/03_fp2_scripted_triggers.txt:193`, `script_values/03_dlc_fp2_script_values.txt:250` |
 | Winning the picked war (own war score 50 or more) | −50 | `scripted_triggers/03_fp2_scripted_triggers.txt:183`, `script_values/03_dlc_fp2_script_values.txt:248` |
-| Opinion of the player | +1 per point | `character_interactions/03_fp2_interactions.txt:3600` (same pattern) |
+| Opinion of the player | +0.5 per point | `character_interactions/03_fp2_interactions.txt:3600` (same pattern) |
 | Greedy trait | +20 | — |
 | Paranoid trait | −20 | — |
 | Arrogant trait | −30 | — |
