@@ -1,0 +1,19 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        TZ: Australia/Melbourne
+        CLAUDE_CODE_VERSION: latest
+        GIT_DELTA_VERSION: 0.18.2
+        ZSH_IN_DOCKER_VERSION: 1.2.0
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ..:/workspace:cached
+      # CK3_GAME_DIR comes from .devcontainer/.env. Without it, the empty temp/
+      # folder is mounted, so the container still starts on any machine.
+      - ${CK3_GAME_DIR:-../temp}:/ck3/game:ro
+    command: sleep infinity

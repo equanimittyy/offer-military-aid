@@ -6,3 +6,5 @@ desktop.ini
 .vscode/
 
 *.zip
+
+.devcontainer/.env
