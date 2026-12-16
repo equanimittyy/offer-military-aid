@@ -29,21 +29,39 @@ oma_save_aid_war_effect = {
 # `war` disbands the army when scope:oma_war ends.
 oma_spawn_aid_army_effect = {
 	if = {
+		limit = { scope:oma_levies = yes }
+		spawn_army = {
+			levies = oma_aid_soldiers_value
+			location = capital_province
+			war = scope:oma_war
+			inheritable = no
+			name = oma_aid_army_name
+		}
+	}
+	else_if = {
 		limit = {
 			scope:actor.culture = { has_cultural_era_or_later = culture_era_late_medieval }
 		}
 		spawn_army = {
 			men_at_arms = {
 				type = armored_footmen
-				stacks = oma_aid_tier_value
+				stacks = oma_aid_infantry_stacks_value
+			}
+			men_at_arms = {
+				type = pikemen_unit
+				stacks = oma_aid_pikemen_stacks_value
 			}
 			men_at_arms = {
 				type = crossbowmen
-				stacks = oma_aid_tier_value
+				stacks = oma_aid_ranged_stacks_value
 			}
 			men_at_arms = {
 				type = armored_horsemen
-				stacks = oma_aid_tier_value
+				stacks = oma_aid_cavalry_stacks_value
+			}
+			men_at_arms = {
+				type = bombard
+				stacks = oma_aid_siege_stacks_value
 			}
 			location = capital_province
 			war = scope:oma_war
@@ -58,15 +76,23 @@ oma_spawn_aid_army_effect = {
 		spawn_army = {
 			men_at_arms = {
 				type = armored_footmen
-				stacks = oma_aid_tier_value
+				stacks = oma_aid_infantry_stacks_value
+			}
+			men_at_arms = {
+				type = pikemen_unit
+				stacks = oma_aid_pikemen_stacks_value
 			}
 			men_at_arms = {
 				type = crossbowmen
-				stacks = oma_aid_tier_value
+				stacks = oma_aid_ranged_stacks_value
 			}
 			men_at_arms = {
 				type = light_horsemen
-				stacks = oma_aid_tier_value
+				stacks = oma_aid_cavalry_stacks_value
+			}
+			men_at_arms = {
+				type = trebuchet
+				stacks = oma_aid_siege_stacks_value
 			}
 			location = capital_province
 			war = scope:oma_war
@@ -81,15 +107,23 @@ oma_spawn_aid_army_effect = {
 		spawn_army = {
 			men_at_arms = {
 				type = armored_footmen
-				stacks = oma_aid_tier_value
+				stacks = oma_aid_infantry_stacks_value
+			}
+			men_at_arms = {
+				type = pikemen_unit
+				stacks = oma_aid_pikemen_stacks_value
 			}
 			men_at_arms = {
 				type = bowmen
-				stacks = oma_aid_tier_value
+				stacks = oma_aid_ranged_stacks_value
 			}
 			men_at_arms = {
 				type = light_horsemen
-				stacks = oma_aid_tier_value
+				stacks = oma_aid_cavalry_stacks_value
+			}
+			men_at_arms = {
+				type = mangonel
+				stacks = oma_aid_siege_stacks_value
 			}
 			location = capital_province
 			war = scope:oma_war
@@ -101,15 +135,23 @@ oma_spawn_aid_army_effect = {
 		spawn_army = {
 			men_at_arms = {
 				type = light_footmen
-				stacks = oma_aid_tier_value
+				stacks = oma_aid_infantry_stacks_value
+			}
+			men_at_arms = {
+				type = pikemen_unit
+				stacks = oma_aid_pikemen_stacks_value
 			}
 			men_at_arms = {
 				type = bowmen
-				stacks = oma_aid_tier_value
+				stacks = oma_aid_ranged_stacks_value
 			}
 			men_at_arms = {
 				type = light_horsemen
-				stacks = oma_aid_tier_value
+				stacks = oma_aid_cavalry_stacks_value
+			}
+			men_at_arms = {
+				type = onager
+				stacks = oma_aid_siege_stacks_value
 			}
 			location = capital_province
 			war = scope:oma_war

@@ -21,29 +21,61 @@ The interaction is in `character_interactions/oma_interactions.txt`.
 
 | Option | Rule | Vanilla reference |
 |---|---|---|
-| Small, Medium, Large | Exactly one tier must be selected. Small is selected when the window opens. | `character_interactions/11_gdp_merchant_interactions.txt:129` (manual exclusion) |
+| Size: Small, Medium, Large, Huge | Exactly one size must be selected. Small is selected when the window opens. | `character_interactions/11_gdp_merchant_interactions.txt:129` (manual exclusion) |
+| Quality: Professional, Levies | Exactly one quality must be selected. Professional is selected when the window opens. | Same as above |
 | Ask for a Favor | Gives a hook instead of opinion. Not available when the game cannot add a favor hook on the recipient. | `character_interactions/00_prison_interactions.txt:2202` (`can_add_hook`) |
 
 ## Cost
 
 The player pays gold when the interaction is sent. If the recipient refuses a hook offer, the gold is given back (see [Acceptance](#acceptance)).
 
-The price is the vanilla recruit cost of the army plus 12 months of its upkeep while raised, rounded to the nearest 50. The army type follows the player's culture era.
+Both qualities send the same number of soldiers.
 
-| Era | Army (stacks per type = tier) | Small | Medium | Large |
+| Size | Soldiers | Professional: men-at-arms stacks (infantry / pikemen / ranged / cavalry) | Professional: siege stacks |
+|---|---|---|---|
+| Small | 1,000 | 2 / 2 / 3 / 3 | 1 |
+| Medium | 3,000 | 6 / 6 / 9 / 9 | 2 |
+| Large | 5,000 | 10 / 10 / 15 / 15 | 3 |
+| Huge | 10,000 | 20 / 20 / 30 / 30 | 4 |
+
+One men-at-arms stack is 100 soldiers. One siege stack is 10 engines. Pikemen (`pikemen_unit`) are in every era. The other troop types follow the player's culture era:
+
+| Era | Infantry | Ranged | Cavalry | Siege |
 |---|---|---|---|---|
-| Tribal | light footmen, bowmen, light horsemen | 100 | 200 | 300 |
-| Early medieval | armored footmen, bowmen, light horsemen | 100 | 250 | 350 |
-| High medieval | armored footmen, crossbowmen, light horsemen | 150 | 300 | 400 |
-| Late medieval | armored footmen, crossbowmen, armored horsemen | 200 | 400 | 550 |
+| Tribal | light footmen | bowmen | light horsemen | onager |
+| Early medieval | armored footmen | bowmen | light horsemen | mangonel |
+| High medieval | armored footmen | crossbowmen | light horsemen | trebuchet |
+| Late medieval | armored footmen | crossbowmen | armored horsemen | bombard |
 
-One stack is 100 soldiers, so Small is 300 soldiers, Medium is 600, and Large is 900.
+Professional price: the vanilla recruit cost of every stack plus 12 months of its upkeep while raised. Levies price: 12 gold per 100 levies, the vanilla rate for mercenary levies. Both are rounded to the nearest 50.
+
+| Quality and era | Small | Medium | Large | Huge |
+|---|---|---|---|---|
+| Professional, tribal | 350 | 1,100 | 1,800 | 3,550 |
+| Professional, early medieval | 450 | 1,250 | 2,100 | 4,100 |
+| Professional, high medieval | 500 | 1,400 | 2,350 | 4,600 |
+| Professional, late medieval | 650 | 1,900 | 3,100 | 6,150 |
+| Levies, every era | 100 | 350 | 600 | 1,200 |
 
 | Rule | Mod file | Vanilla reference |
 |---|---|---|
-| Recruit and upkeep costs | `script_values/oma_script_values.txt` (`oma_aid_stack_set_value`) | `script_values/00_men_at_arms_values.txt:9-54` |
+| Men-at-arms and siege costs | `script_values/oma_script_values.txt` (`oma_aid_professional_cost_value`) | `script_values/00_men_at_arms_values.txt:9-98` |
+| Levy cost | `script_values/oma_script_values.txt` (`oma_aid_levies_cost_value`) | `defines/00_defines.txt:1328` (`LEVY_COST_PER_100_SOLDIERS`) |
 | Gold taken on send | `oma_interactions.txt` (`cost`) | `character_interactions/_character_interactions.info:520` |
 | Gold given back on refusal | `oma_interactions.txt` (`on_decline`) | `character_interactions/00_religious_interactions.txt:4789` (piety refund) |
+
+## Reward band
+
+The reward follows the gold paid, so cheap levies cannot buy the same reward as professionals. The price sets a band, and the band sets the opinion, the enemy penalty and the acceptance bonus.
+
+| Band | Price | Opinion reward | Enemy war leader | Acceptance bonus |
+|---|---|---|---|---|
+| 1 | under 250 | +15 | −10 | +15 |
+| 2 | 250 to 999 | +30 | −20 | +30 |
+| 3 | 1,000 to 2,999 | +45 | −30 | +45 |
+| 4 | 3,000 or more | +60 | −40 | +60 |
+
+Vanilla war help gives +15 (`opinion_modifiers/00_friendship_opinions.txt:40`, `supported_my_war_opinion`) or +30 (`opinion_modifiers/00_opinion_modifiers.txt:747`, `helped_me_in_time_of_need`). Aiding an enemy gives −20 (`opinion_modifiers/00_friendship_opinions.txt:56`, `supported_my_enemy_opinion`).
 
 ## Acceptance
 
@@ -54,7 +86,7 @@ With the hook reward, the recipient decides from the total of the factors below.
 | Factor | Value | Vanilla reference |
 |---|---|---|
 | Base: owing a favor | −50 | — |
-| Army size | +15 Small, +30 Medium, +45 Large | — |
+| Value of the aid | See [Reward band](#reward-band) | — |
 | Losing a war (enemy war score 25 or more) | +50 | `scripted_triggers/03_fp2_scripted_triggers.txt:193`, `script_values/03_dlc_fp2_script_values.txt:250` |
 | Winning all wars (own war score 50 or more) | −50 | `scripted_triggers/03_fp2_scripted_triggers.txt:183`, `script_values/03_dlc_fp2_script_values.txt:248` |
 | Opinion of the player | +1 per point | `character_interactions/03_fp2_interactions.txt:3600` (same pattern) |
@@ -72,9 +104,9 @@ These happen when the recipient accepts.
 |---|---|---|
 | Army spawns at the recipient's capital, owned by the recipient | See the Cost table | `scripted_effects/01_dlc_fp3_scripted_effects.txt:1117` (`war = scope:war`) |
 | Army disbands when the war ends | — | Same as above |
-| Opinion reward: recipient's opinion of the player | +15 / +30 / +45, fades to 0 over 10 years | `opinion_modifiers/00_friendship_opinions.txt:40` (`supported_my_war_opinion`, +15), `opinion_modifiers/00_opinion_modifiers.txt:747` (`helped_me_in_time_of_need`, +30) |
+| Opinion reward: recipient's opinion of the player | By band, fades to 0 over 10 years | See [Reward band](#reward-band) |
 | Hook reward: player gets a favor hook on the recipient | Weak hook, expires after 10 years | `hook_types/00_hook_types.txt:16` (`favor_hook`) |
-| Enemy war leader's opinion of the player | −10 / −20 / −30, fades to 0 over 10 years | `opinion_modifiers/00_friendship_opinions.txt:56` (`supported_my_enemy_opinion`, −20) |
+| Enemy war leader's opinion of the player | By band, fades to 0 over 10 years | See [Reward band](#reward-band) |
 | Player stress | Generous or compassionate: less stress. Greedy or callous: more stress. Minor amounts. | `character_interactions/00_gift.txt:198` (same traits pattern) |
 
 ## Which war

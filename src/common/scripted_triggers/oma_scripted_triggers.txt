@@ -1,7 +1,15 @@
-﻿oma_aid_tier_selected_trigger = {
+﻿oma_aid_size_selected_trigger = {
 	OR = {
 		scope:oma_small = yes
 		scope:oma_medium = yes
 		scope:oma_large = yes
+		scope:oma_huge = yes
+	}
+}
+
+oma_aid_quality_selected_trigger = {
+	OR = {
+		scope:oma_professional = yes
+		scope:oma_levies = yes
 	}
 }
