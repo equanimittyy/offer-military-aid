@@ -44,7 +44,7 @@
  oma_funded_enemy_cb:0 "Reparations War"
  game_concept_oma_reparations_war:0 "$oma_funded_enemy_cb$"
  game_concept_oma_reparations_war_desc:0 "A [casus_belli|E] that a [war|E] leader gains against a [ruler|E] who sent military aid to their enemy.\n\nIf the attacker wins, the defender pays them [gold|E] and [prestige|E]."
- oma_funded_enemy_cb_granted_tt:0 "[oma_enemy_leader.GetShortUIName|U] can declare a [oma_reparations_war|E] on [actor.GetShortUIName] once to demand war reparations. If [CharYouSheHe( oma_enemy_leader )] win[_s( oma_enemy_leader )], [actor.GetShortUIName] pay[_s( actor )] [CharYouHerHim( oma_enemy_leader )] [gold|E] and [prestige|E]"
+ oma_funded_enemy_cb_granted_tt:0 "[oma_enemy_leader.GetShortUIName|U] can declare a [oma_reparations_war|E] on [actor.GetShortUIName] to demand war reparations. If [CharYouSheHe( oma_enemy_leader )] win[_s( oma_enemy_leader )], [actor.GetShortUIName] pay[_s( actor )] [CharYouHerHim( oma_enemy_leader )] [gold|E] and [prestige|E]"
  OMA_FUNDED_ENEMY_CB_NAME:0 "$oma_funded_enemy_cb$"
  OMA_FUNDED_ENEMY_WAR_NAME:0 "[ConcatIfNeitherEmpty('$ORDER|q$', ' ')][ATTACKER.GetPrimaryTitle.GetAdjective] War for Reparations from [DEFENDER.GetShortUINameNotMe]"
  OMA_FUNDED_ENEMY_WAR_NAME_BASE:0 "[ATTACKER.GetPrimaryTitle.GetAdjective][DEFENDER.GetPrimaryTitle.GetName]"
