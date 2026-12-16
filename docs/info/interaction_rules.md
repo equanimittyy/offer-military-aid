@@ -112,6 +112,7 @@ These happen when the recipient accepts the reward window.
 | Enemy war leader's opinion of the player | By army, fades to 0 over 10 years | See [Rewards](#rewards) |
 | Enemy war leader gains a casus belli on the player | See [Casus belli](#casus-belli) | `casus_belli_types/09_mpo_wars.txt:2489` (`humiliation_cb`) |
 | Player stress | Generous or compassionate: less stress. Greedy or callous: more stress. Minor amounts. | `character_interactions/00_gift.txt:198` (same traits pattern) |
+| Player receives a letter from the recipient that confirms the army (event `oma_military_aid.0100`) | Text depends on the reward | `game/events/interaction_events/alliance_interaction_events.txt:23` (`call_ally.0100`) |
 
 ## Which war
 

@@ -128,6 +128,7 @@ oma_military_aid_reward_interaction = {
 		scope:actor = {
 			oma_send_aid_effect = yes
 			oma_clear_aid_choice_effect = yes
+			trigger_event = oma_military_aid.0100
 		}
 	}
 

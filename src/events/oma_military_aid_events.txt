@@ -62,3 +62,27 @@ oma_military_aid.0001 = {
 		name = oma_military_aid.0001.cancel
 	}
 }
+
+oma_military_aid.0100 = {
+	type = letter_event
+	opening = {
+		desc = call_ally.0100.opening
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:oma_hook = yes }
+				desc = oma_military_aid.0100.desc.hook
+			}
+			desc = oma_military_aid.0100.desc.opinion
+		}
+	}
+	sender = {
+		character = scope:recipient
+		animation = happiness
+	}
+
+	option = {
+		name = EXCELLENT
+	}
+}
