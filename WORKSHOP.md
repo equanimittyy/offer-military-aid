@@ -1,12 +1,12 @@
 [h1][b]For CK3 1.21.x[/b][/h1]
 
-[img]{header}[/img]
+[img]https://i.imgur.com/HORz9p4.png[/img]
 
 Pay gold to send an army of mercenaries to a ruler at war. The army fights for them until that war ends. 
 
 You can now sway the outcome of wars you are not fighting in!
 
-[img]{features}[/img]
+[img]https://i.imgur.com/B07ugci.png[/img]
 
 [list]
 [*]Four army sizes, priced by era - so expect it to be a bit more balanced as the game goes on.
@@ -14,14 +14,14 @@ You can now sway the outcome of wars you are not fighting in!
 [*]Enemies of your beneficiaries may retaliate against you! Be warned.
 [/list]
 
-[img]{compatibility}[/img]
+[img]https://i.imgur.com/ItFEKoW.png[/img]
 
 [list]
 [*]Maximum compatibility for vanilla and overhaul mods.
 [*]English only.
 [/list]
 
-[img]{credits}[/img]
+[img]https://i.imgur.com/VkBW6nZ.png[/img]
 
 [list]
 [*]Inspired by the Gift Troops mod for CK3.
