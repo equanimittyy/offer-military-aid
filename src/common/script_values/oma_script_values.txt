@@ -272,6 +272,23 @@ oma_aid_own_strength_ratio_value = {
 	}
 }
 
+# Rises evenly from 0 at equal strength to the cap of 75 at three times the other side's strength.
+oma_aid_outnumbered_value = {
+	value = oma_aid_enemy_strength_ratio_value
+	subtract = 1
+	multiply = 37.5
+	max = 75
+	round = yes
+}
+
+oma_aid_outnumbers_value = {
+	value = oma_aid_own_strength_ratio_value
+	subtract = 1
+	multiply = -37.5
+	min = -75
+	round = yes
+}
+
 oma_aid_enemy_opinion_value = {
 	value = -20
 	if = {

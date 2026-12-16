@@ -160,41 +160,41 @@ oma_military_aid_reward_interaction = {
 			desc = OA_AI_WINNING_WAR_REASON
 		}
 		modifier = {
-			add = 25
+			add = oma_aid_outnumbered_value
 			exists = scope:actor.var:oma_aid_war
 			oma_aid_enemy_strength_ratio_value >= 1.25
 			oma_aid_enemy_strength_ratio_value < 2
 			desc = OMA_AI_OUTNUMBERED_REASON
 		}
 		modifier = {
-			add = 50
+			add = oma_aid_outnumbered_value
 			exists = scope:actor.var:oma_aid_war
 			oma_aid_enemy_strength_ratio_value >= 2
 			oma_aid_enemy_strength_ratio_value < 3
 			desc = OMA_AI_HEAVILY_OUTNUMBERED_REASON
 		}
 		modifier = {
-			add = 75
+			add = oma_aid_outnumbered_value
 			exists = scope:actor.var:oma_aid_war
 			oma_aid_enemy_strength_ratio_value >= 3
 			desc = OMA_AI_VASTLY_OUTNUMBERED_REASON
 		}
 		modifier = {
-			add = -25
+			add = oma_aid_outnumbers_value
 			exists = scope:actor.var:oma_aid_war
 			oma_aid_own_strength_ratio_value >= 1.25
 			oma_aid_own_strength_ratio_value < 2
 			desc = OMA_AI_OUTNUMBERS_REASON
 		}
 		modifier = {
-			add = -50
+			add = oma_aid_outnumbers_value
 			exists = scope:actor.var:oma_aid_war
 			oma_aid_own_strength_ratio_value >= 2
 			oma_aid_own_strength_ratio_value < 3
 			desc = OMA_AI_HEAVILY_OUTNUMBERS_REASON
 		}
 		modifier = {
-			add = -75
+			add = oma_aid_outnumbers_value
 			exists = scope:actor.var:oma_aid_war
 			oma_aid_own_strength_ratio_value >= 3
 			desc = OMA_AI_VASTLY_OUTNUMBERS_REASON
