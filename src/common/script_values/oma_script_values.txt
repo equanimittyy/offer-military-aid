@@ -12,21 +12,74 @@ oma_aid_tier_value = {
 	}
 }
 
-oma_aid_gold_cost_value = {
-	value = scope:actor.minor_gold_value
+# One stack of each type in the era composition of oma_spawn_aid_army_effect: the vanilla recruit cost plus a year of raised upkeep, as the price of a war's worth of troops.
+oma_aid_stack_set_value = {
 	if = {
-		limit = { scope:oma_medium = yes }
-		value = scope:actor.medium_gold_value
+		limit = {
+			scope:actor.culture = { has_cultural_era_or_later = culture_era_late_medieval }
+		}
+		value = heavy_infantry_recruitment_cost
+		add = crossbowmen_recruitment_cost
+		add = heavy_cavalry_recruitment_cost
+		add = {
+			value = heavy_infantry_high_maint_cost
+			add = crossbowmen_high_maint_cost
+			add = heavy_cavalry_high_maint_cost
+			multiply = 12
+		}
 	}
 	else_if = {
-		limit = { scope:oma_large = yes }
-		value = scope:actor.major_gold_value
+		limit = {
+			scope:actor.culture = { has_cultural_era_or_later = culture_era_high_medieval }
+		}
+		value = heavy_infantry_recruitment_cost
+		add = crossbowmen_recruitment_cost
+		add = light_cavalry_recruitment_cost
+		add = {
+			value = heavy_infantry_high_maint_cost
+			add = crossbowmen_high_maint_cost
+			add = light_cavalry_high_maint_cost
+			multiply = 12
+		}
 	}
+	else_if = {
+		limit = {
+			scope:actor.culture = { has_cultural_era_or_later = culture_era_early_medieval }
+		}
+		value = heavy_infantry_recruitment_cost
+		add = bowmen_recruitment_cost
+		add = light_cavalry_recruitment_cost
+		add = {
+			value = heavy_infantry_high_maint_cost
+			add = bowmen_high_maint_cost
+			add = light_cavalry_high_maint_cost
+			multiply = 12
+		}
+	}
+	else = {
+		value = skirmisher_recruitment_cost
+		add = bowmen_recruitment_cost
+		add = light_cavalry_recruitment_cost
+		add = {
+			value = skirmisher_high_maint_cost
+			add = bowmen_high_maint_cost
+			add = light_cavalry_high_maint_cost
+			multiply = 12
+		}
+	}
+}
+
+oma_aid_gold_cost_value = {
+	value = oma_aid_stack_set_value
+	multiply = oma_aid_tier_value
+	divide = 50
+	round = yes
+	multiply = 50
 }
 
 oma_aid_opinion_value = {
 	value = oma_aid_tier_value
-	multiply = 20
+	multiply = 15
 }
 
 oma_aid_enemy_opinion_value = {

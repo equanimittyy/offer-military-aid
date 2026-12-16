@@ -148,9 +148,17 @@
 			desc = OMA_AI_ARMY_SIZE_REASON
 		}
 		modifier = {
-			add = 30
-			any_character_war = { oma_recipient_losing_war_trigger = yes }
-			desc = OMA_AI_LOSING_WAR_REASON
+			add = 50
+			any_character_war = { fp2_struggle_contract_assistance_war_losing_trigger = yes }
+			desc = OA_AI_LOSING_WAR_REASON
+		}
+		modifier = {
+			add = -50
+			any_character_war = {
+				count = all # So predicted negative modifiers are treated separately
+				fp2_struggle_contract_assistance_war_winning_trigger = yes
+			}
+			desc = OA_AI_WINNING_WAR_REASON
 		}
 		opinion_modifier = {
 			who = scope:recipient
