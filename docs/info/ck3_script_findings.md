@@ -6,9 +6,11 @@ Facts about the CK3 1.20 script that the mod depends on. Each fact was checked a
 
 The war-picker window (`interface = interfere_in_war`, `gui/interaction_interfere_in_war.gui`) shows the war list, the effects, the acceptance and the send button. It has no send-options section, so `send_option` blocks of an interaction with this interface never appear in game. A mod can not add a new interaction interface, and a changed copy of the window would override a vanilla file.
 
-The mod therefore keeps the war picker and asks for the other choices in events. Events that an interaction triggers keep its saved scopes: `call_ally.0001` (`events/`, triggered from `call_ally_interaction` in `common/character_interactions/00_alliance.txt:340`) reads `scope:actor` and `scope:recipient`. The mod also reads `scope:target`, the picked war, in its events.
+The mod therefore keeps the war picker, picks the army in an event, and opens a second interaction in the standard window for the reward, where send options and the acceptance breakdown work. Events that an interaction triggers keep its saved scopes: `call_ally.0001` (`events/`, triggered from `call_ally_interaction` in `common/character_interactions/00_alliance.txt:340`) reads `scope:actor` and `scope:recipient`. The mod also reads `scope:target`, the picked war, in its event.
 
-A saved scope value (`save_scope_value_as` with a flag) set in an event option carries into the event that the option triggers. The mod saves the army size as `scope:oma_size` this way. An option trigger runs before that option's effects, so the size choice checks each price with a separate script value per size.
+`open_interaction_window = { interaction actor recipient }` opens an interaction window from an effect (`events/dlc/ep3/ep3_contract_events.txt:2184`). It takes characters and titles, not a war, so the mod stores the war in a variable on the actor first. Vanilla stores wars in variables the same way (`var:task_contract_war` in `events/dlc/ep3/ep3_contract_events.txt:41`).
+
+An option trigger runs before that option's effects, so the army choice checks each price with a separate script value per size.
 
 ## Army bound to a war
 

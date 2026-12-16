@@ -34,8 +34,130 @@
 
 	auto_accept = yes
 
-	# The war-picker window shows no send options, so the army size and the reward are chosen in events.
+	# The war-picker window shows no send options. An event picks the army size, then opens oma_military_aid_reward_interaction in the standard window for the reward.
 	on_accept = {
+		custom_tooltip = oma_aid_choose_next_tt
 		scope:actor = { trigger_event = oma_military_aid.0001 }
+	}
+}
+
+# Opened only by oma_military_aid.0001, which stores the war, recipient and army size on the actor for 7 days.
+oma_military_aid_reward_interaction = {
+	category = interaction_category_diplomacy
+	icon = sponsor_war_interaction
+	desc = oma_military_aid_reward_interaction_desc
+	greeting = positive
+	notification_text = oma_offer_military_aid_interaction_notification
+	popup_on_receive = yes
+	pause_on_receive = yes
+
+	is_available = {
+		is_ai = no
+	}
+
+	is_shown = {
+		scope:actor.var:oma_aid_recipient ?= scope:recipient
+	}
+
+	can_send = {
+		custom_tooltip = {
+			text = oma_aid_war_over_tt
+			scope:actor.var:oma_aid_war ?= { is_war_leader = scope:recipient }
+		}
+	}
+
+	send_option = {
+		flag = oma_hook
+		localization = oma_aid_hook
+		current_description = oma_aid_hook_desc
+		is_valid = {
+			scope:actor = {
+				can_add_hook = {
+					target = scope:recipient
+					type = favor_hook
+				}
+			}
+		}
+	}
+
+	auto_accept = {
+		NOT = { scope:oma_hook = yes }
+	}
+
+	cost = {
+		gold = oma_aid_gold_cost_value
+	}
+
+	on_accept = {
+		scope:actor.var:oma_aid_war = { save_scope_as = oma_war }
+		if = {
+			limit = { scope:oma_hook = yes }
+			scope:actor = {
+				add_hook = {
+					target = scope:recipient
+					type = favor_hook
+				}
+			}
+		}
+		else = {
+			scope:recipient = {
+				add_opinion = {
+					target = scope:actor
+					modifier = oma_military_aid_opinion
+					opinion = oma_aid_opinion_value
+				}
+			}
+		}
+		scope:actor = {
+			oma_send_aid_effect = yes
+			oma_clear_aid_choice_effect = yes
+		}
+	}
+
+	# The cost is paid on send, so a refused offer gives the gold back.
+	on_decline = {
+		scope:actor = {
+			add_gold = oma_aid_gold_cost_value
+			oma_clear_aid_choice_effect = yes
+		}
+	}
+
+	ai_accept = {
+		base = -50
+		modifier = {
+			add = oma_aid_opinion_value
+			desc = OMA_AI_AID_VALUE_REASON
+		}
+		modifier = {
+			add = 50
+			scope:actor.var:oma_aid_war ?= { fp2_struggle_contract_assistance_war_losing_trigger = yes }
+			desc = OA_AI_LOSING_WAR_REASON
+		}
+		modifier = {
+			add = -50
+			scope:actor.var:oma_aid_war ?= { fp2_struggle_contract_assistance_war_winning_trigger = yes }
+			desc = OA_AI_WINNING_WAR_REASON
+		}
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 1.0
+			desc = AI_OPINION_REASON
+		}
+		modifier = {
+			add = 20
+			has_trait = greedy
+			desc = OMA_AI_GREEDY_REASON
+		}
+		modifier = {
+			add = -20
+			has_trait = paranoid
+			desc = OMA_AI_PARANOID_REASON
+		}
+		modifier = {
+			add = -30
+			has_trait = arrogant
+			desc = OMA_AI_ARROGANT_REASON
+		}
 	}
 }

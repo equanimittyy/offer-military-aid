@@ -20,17 +20,19 @@ The interaction is in `character_interactions/oma_interactions.txt`.
 
 ## Choices
 
-The player makes three choices in order. The interaction window picks the war. Two events in `src/events/oma_military_aid_events.txt` then pick the army and the reward, because the war-picker window shows no send options. Each event has a cancel option that ends the offer with no effect.
+The player makes three choices in order, in three windows. The war-picker window shows no send options, so the army is picked in an event, and the reward in a second interaction that uses the standard window.
 
 | Step | Choice | Rule | Vanilla reference |
 |---|---|---|---|
-| Interaction window | War | The player picks one war from a list, as in vanilla Offer to Join War. Only wars that the recipient leads can be picked. | `character_interactions/00_alliance.txt:2338` (`join_war_interaction`, `interface = interfere_in_war`) |
-| Event `oma_military_aid.0001` | Army: Tiny, Small, Medium, Large | An army is unavailable when the player has less gold than its price. | `game/events/birth_events.txt:2282` (`show_as_unavailable`) |
-| Event `oma_military_aid.0002` | Reward: opinion or a favor hook | The hook is unavailable when the game cannot add a favor hook on the recipient, or when the recipient would refuse (see [Acceptance](#acceptance)). Both rewards are unavailable when the recipient no longer leads the war, or the player can no longer pay. | `character_interactions/00_prison_interactions.txt:2202` (`can_add_hook`) |
+| War-picker window (`oma_offer_military_aid_interaction`) | War | The player picks one war from a list, as in vanilla Offer to Join War. Only wars that the recipient leads can be picked. | `character_interactions/00_alliance.txt:2338` (`join_war_interaction`, `interface = interfere_in_war`) |
+| Event `oma_military_aid.0001` (`src/events/oma_military_aid_events.txt`) | Army: Tiny, Small, Medium, Large, or cancel | An army is unavailable when the player has less gold than its price. | `game/events/birth_events.txt:2282` (`show_as_unavailable`) |
+| Standard window (`oma_military_aid_reward_interaction`) | Reward: opinion, or a favor hook with the "Ask for a Favor" option | The hook option is unavailable when the game cannot add a favor hook on the recipient. The offer cannot be sent when the recipient no longer leads the war. | `character_interactions/00_prison_interactions.txt:2202` (`can_add_hook`), `game/events/dlc/ep3/ep3_contract_events.txt:2184` (`open_interaction_window`) |
+
+The event stores the war, the recipient and the army on the player as variables for 7 days, then opens the reward window. The reward interaction is shown only for that recipient while the variables exist. Accepting or refusing the offer removes them.
 
 ## Cost
 
-The player pays gold when the player picks the reward in the second event. The events do not pause the game, so the gold is checked again at that point.
+The player pays gold when the reward window is sent. If the recipient refuses a hook offer, the gold is given back (see [Acceptance](#acceptance)).
 
 Every army is men-at-arms with siege engines.
 
@@ -62,7 +64,8 @@ The prices are fixed numbers in the mod. They were calculated once from vanilla 
 | Rule | Mod file | Vanilla reference |
 |---|---|---|
 | Price table | `script_values/oma_script_values.txt` (`oma_<army>_aid_gold_cost_value`) | `script_values/00_men_at_arms_values.txt:9-98`, `defines/00_defines.txt:1329` (`MAA_COST_RATIO`) |
-| Gold taken on the reward choice | `scripted_effects/oma_scripted_effects.txt` (`oma_send_aid_effect`, `remove_short_term_gold`) | `activities/activity_types/chariot_race.txt` (`remove_short_term_gold`) |
+| Gold taken on send | `oma_interactions.txt` (`cost`) | `character_interactions/_character_interactions.info:520` |
+| Gold given back on refusal | `oma_interactions.txt` (`on_decline`) | `character_interactions/00_religious_interactions.txt:4789` (piety refund) |
 
 ## Rewards
 
@@ -79,9 +82,9 @@ Vanilla war help gives +15 (`opinion_modifiers/00_friendship_opinions.txt:40`, `
 
 ## Acceptance
 
-The interaction itself is always accepted. The opinion reward is always available.
+The war picker is always accepted. With the opinion reward, the reward window is always accepted.
 
-The hook reward is available only when the total of the factors below is 0 or more (`oma_aid_hook_acceptance_value` in `script_values/oma_script_values.txt`). There is no random roll, so the player knows the answer before paying. The factors are the ones the interaction used for its `ai_accept` before the choices moved to events.
+With the hook reward, the recipient decides from the total of the factors below. The reward window shows "Will accept" or "Will not accept" and the breakdown before sending. The game does not let the player send an offer that an AI recipient will refuse (`character_interactions/_character_interactions.info:800`), so only a human recipient can refuse and trigger the gold refund.
 
 | Factor | Value | Vanilla reference |
 |---|---|---|
@@ -98,7 +101,7 @@ The losing and winning factors reuse the vanilla triggers of `contract_assistanc
 
 ## Results
 
-These happen when the player picks a reward.
+These happen when the recipient accepts the reward window.
 
 | Result | Value | Vanilla reference |
 |---|---|---|
@@ -116,7 +119,7 @@ The army joins the war that the player picks, which the recipient leads. The "en
 
 ## Casus belli
 
-When the player picks a reward, the enemy war leader gains the casus belli `oma_funded_enemy_cb` against the player. In game it is called "Reparations War": the enemy war leader demands war reparations for the funded war. It is in `casus_belli_types/oma_casus_belli_types.txt` and copies the mechanics of the vanilla humiliation war (`casus_belli_types/09_mpo_wars.txt:2489`) without its nomad rules. It uses the vanilla retaliation icon. The game concept `oma_reparations_war` (`game_concepts/oma_game_concepts.txt`) explains the war when the player hovers over its name in the reward options.
+When the recipient accepts the reward window, the enemy war leader gains the casus belli `oma_funded_enemy_cb` against the player. In game it is called "Reparations War": the enemy war leader demands war reparations for the funded war. It is in `casus_belli_types/oma_casus_belli_types.txt` and copies the mechanics of the vanilla humiliation war (`casus_belli_types/09_mpo_wars.txt:2489`) without its nomad rules. It uses the vanilla retaliation icon. The game concept `oma_reparations_war` (`game_concepts/oma_game_concepts.txt`) explains the war when the player hovers over its name in the reward window.
 
 | Rule | Value |
 |---|---|

@@ -1,6 +1,6 @@
 # Offer Military Aid
 
-A Crusader Kings III mod for patch 1.21.x. It adds one character interaction: pay gold to give a ruler at war an army of hired troops. You pick the war in the interaction window, then the army and the reward in two events. The army disbands when that war ends.
+A Crusader Kings III mod for patch 1.21.x. It adds one character interaction: pay gold to give a ruler at war an army of hired troops. You pick the war in the interaction window, then the army in an event, then the reward in a second window that shows whether the recipient will accept. The army disbands when that war ends.
 
 ## In game
 

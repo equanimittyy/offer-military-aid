@@ -1,6 +1,6 @@
 ﻿namespace = oma_military_aid
 
-# Both events keep the interaction scopes: actor (root), recipient, and target (the picked war).
+# Keeps the interaction scopes: actor (root), recipient, and target (the picked war).
 
 oma_military_aid.0001 = {
 	type = character_event
@@ -31,11 +31,7 @@ oma_military_aid.0001 = {
 		show_as_unavailable = { always = yes }
 		custom_tooltip = oma_aid_tiny_desc
 		show_as_tooltip = { remove_short_term_gold = oma_tiny_aid_gold_cost_value }
-		save_scope_value_as = {
-			name = oma_size
-			value = flag:tiny
-		}
-		trigger_event = oma_military_aid.0002
+		oma_open_reward_window_effect = { SIZE = tiny }
 	}
 	option = {
 		name = oma_military_aid.0001.small
@@ -43,11 +39,7 @@ oma_military_aid.0001 = {
 		show_as_unavailable = { always = yes }
 		custom_tooltip = oma_aid_small_desc
 		show_as_tooltip = { remove_short_term_gold = oma_small_aid_gold_cost_value }
-		save_scope_value_as = {
-			name = oma_size
-			value = flag:small
-		}
-		trigger_event = oma_military_aid.0002
+		oma_open_reward_window_effect = { SIZE = small }
 	}
 	option = {
 		name = oma_military_aid.0001.medium
@@ -55,11 +47,7 @@ oma_military_aid.0001 = {
 		show_as_unavailable = { always = yes }
 		custom_tooltip = oma_aid_medium_desc
 		show_as_tooltip = { remove_short_term_gold = oma_medium_aid_gold_cost_value }
-		save_scope_value_as = {
-			name = oma_size
-			value = flag:medium
-		}
-		trigger_event = oma_military_aid.0002
+		oma_open_reward_window_effect = { SIZE = medium }
 	}
 	option = {
 		name = oma_military_aid.0001.large
@@ -67,65 +55,7 @@ oma_military_aid.0001 = {
 		show_as_unavailable = { always = yes }
 		custom_tooltip = oma_aid_large_desc
 		show_as_tooltip = { remove_short_term_gold = oma_large_aid_gold_cost_value }
-		save_scope_value_as = {
-			name = oma_size
-			value = flag:large
-		}
-		trigger_event = oma_military_aid.0002
-	}
-
-	option = {
-		name = oma_military_aid.0001.cancel
-	}
-}
-
-oma_military_aid.0002 = {
-	type = character_event
-	title = oma_military_aid.0001.t
-	desc = oma_military_aid.0002.desc
-	theme = war
-	left_portrait = {
-		character = root
-		animation = personality_rational
-	}
-	right_portrait = {
-		character = scope:recipient
-		animation = stress
-	}
-
-	option = {
-		name = oma_military_aid.0002.opinion
-		trigger = { oma_can_send_aid_trigger = yes }
-		show_as_unavailable = { always = yes }
-		scope:recipient = {
-			add_opinion = {
-				target = scope:actor
-				modifier = oma_military_aid_opinion
-				opinion = oma_aid_opinion_value
-			}
-		}
-		oma_send_aid_effect = yes
-	}
-
-	option = {
-		name = oma_military_aid.0002.hook
-		trigger = {
-			oma_can_send_aid_trigger = yes
-			can_add_hook = {
-				target = scope:recipient
-				type = favor_hook
-			}
-			custom_tooltip = {
-				text = oma_aid_hook_refused_tt
-				oma_aid_hook_acceptance_value >= 0
-			}
-		}
-		show_as_unavailable = { always = yes }
-		add_hook = {
-			target = scope:recipient
-			type = favor_hook
-		}
-		oma_send_aid_effect = yes
+		oma_open_reward_window_effect = { SIZE = large }
 	}
 
 	option = {

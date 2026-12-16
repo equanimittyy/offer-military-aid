@@ -1,6 +1,6 @@
-﻿# scope:target is the war picked in the interaction window, which the recipient leads. The events keep the interaction scopes.
+﻿# scope:oma_war is the war picked in the war-picker window, which the recipient leads.
 oma_save_enemy_leader_effect = {
-	scope:target = {
+	scope:oma_war = {
 		if = {
 			limit = { primary_attacker = scope:recipient }
 			primary_defender = { save_scope_as = oma_enemy_leader }
@@ -40,7 +40,7 @@ oma_spawn_aid_army_effect = {
 				stacks = oma_aid_siege_stacks_value
 			}
 			location = capital_province
-			war = scope:target
+			war = scope:oma_war
 			inheritable = no
 			name = oma_aid_army_name
 		}
@@ -71,7 +71,7 @@ oma_spawn_aid_army_effect = {
 				stacks = oma_aid_siege_stacks_value
 			}
 			location = capital_province
-			war = scope:target
+			war = scope:oma_war
 			inheritable = no
 			name = oma_aid_army_name
 		}
@@ -102,7 +102,7 @@ oma_spawn_aid_army_effect = {
 				stacks = oma_aid_siege_stacks_value
 			}
 			location = capital_province
-			war = scope:target
+			war = scope:oma_war
 			inheritable = no
 			name = oma_aid_army_name
 		}
@@ -130,16 +130,15 @@ oma_spawn_aid_army_effect = {
 				stacks = oma_aid_siege_stacks_value
 			}
 			location = capital_province
-			war = scope:target
+			war = scope:oma_war
 			inheritable = no
 			name = oma_aid_army_name
 		}
 	}
 }
 
-# The reward options of oma_military_aid.0002 run this. Root is the actor.
+# Run in the actor's scope.
 oma_send_aid_effect = {
-	remove_short_term_gold = oma_aid_gold_cost_value
 	oma_save_enemy_leader_effect = yes
 	scope:recipient = { oma_spawn_aid_army_effect = yes }
 	scope:oma_enemy_leader = {
@@ -167,4 +166,34 @@ oma_send_aid_effect = {
 		greedy = minor_stress_impact_gain
 		callous = minor_stress_impact_gain
 	}
+}
+
+# Run in the actor's scope from oma_military_aid.0001. The variables expire so the reward interaction leaves the menu when the player closes its window without sending.
+oma_open_reward_window_effect = {
+	set_variable = {
+		name = oma_aid_war
+		value = scope:target
+		days = 7
+	}
+	set_variable = {
+		name = oma_aid_recipient
+		value = scope:recipient
+		days = 7
+	}
+	set_variable = {
+		name = oma_aid_size
+		value = flag:$SIZE$
+		days = 7
+	}
+	open_interaction_window = {
+		interaction = oma_military_aid_reward_interaction
+		actor = this
+		recipient = scope:recipient
+	}
+}
+
+oma_clear_aid_choice_effect = {
+	remove_variable = oma_aid_war
+	remove_variable = oma_aid_recipient
+	remove_variable = oma_aid_size
 }
