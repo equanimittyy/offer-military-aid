@@ -28,7 +28,7 @@ When an interaction can no longer be sent at the time of the answer, the engine 
 
 A mod can add to a vanilla on_action from its own file, but a second `effect` or `trigger` block for the same on_action is a conflict. The supported way is an `on_actions = { <mod on_action> }` entry, with the effect in the mod's own on_action (`common/on_action/_on_actions.info`, MODDING INFO).
 
-A war end runs exactly one of `on_war_won_attacker`, `on_war_won_defender`, `on_war_white_peace` or `on_war_invalidated` (`common/on_action/war_on_actions.txt`), with `scope:war`. The war is destroyed between that tick and the next (comment at `war_on_actions.txt:1310`).
+A war end runs exactly one of `on_war_won_attacker`, `on_war_won_defender`, `on_war_white_peace` or `on_war_invalidated` (`common/on_action/war_on_actions.txt`), with `scope:war`. The war is destroyed between that tick and the next (comment at `war_on_actions.txt:1310`). When a war passes to a new defender, for example on the defender's death, `on_war_transferred` fires with `scope:war` (`war_on_actions.txt:3`). Vanilla documents no on_action for a change of attacker.
 
 ## Eras and men-at-arms types
 

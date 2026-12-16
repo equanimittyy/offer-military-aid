@@ -39,7 +39,7 @@ A sent offer is pending until the recipient answers. An AI recipient answers on 
 | One at a time | The player cannot send a new offer while one is pending. The war picker shows the reason. |
 | Stored offer | Sending stores the war, the recipient and the army without an expiry date (`oma_mark_aid_pending_effect`). The answer reads them. |
 | Dropped offer | If the recipient can no longer accept the offer (the war ended, the recipient no longer leads it, or 60 days passed), the player gets the gold back and a letter from the recipient (events `oma_military_aid.0102` and `oma_military_aid.0103`). |
-| When the check runs | One day after any war ends (`common/on_action/oma_on_actions.txt`), and 61 days after sending. |
+| When the check runs | One day after any war ends or passes to a new defender (`common/on_action/oma_on_actions.txt`), and 61 days after sending. |
 
 ## Cost
 

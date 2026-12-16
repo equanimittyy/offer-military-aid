@@ -1,22 +1,27 @@
 ﻿# Appended through on_actions, not effect, so the vanilla effect blocks of these on_actions stay intact (common/on_action/_on_actions.info, MODDING INFO).
 on_war_won_attacker = {
-	on_actions = { oma_on_war_ended }
+	on_actions = { oma_check_pending_aid }
 }
 
 on_war_won_defender = {
-	on_actions = { oma_on_war_ended }
+	on_actions = { oma_check_pending_aid }
 }
 
 on_war_white_peace = {
-	on_actions = { oma_on_war_ended }
+	on_actions = { oma_check_pending_aid }
 }
 
 on_war_invalidated = {
-	on_actions = { oma_on_war_ended }
+	on_actions = { oma_check_pending_aid }
 }
 
-# The war is destroyed only after this tick, so the check waits a day to see a pending offer for this war as invalid.
-oma_on_war_ended = {
+# Fires only when the defender changes, for example on the defender's death. The check refunds only when the recipient no longer leads the war, so a change of the enemy leader leaves the offer pending.
+on_war_transferred = {
+	on_actions = { oma_check_pending_aid }
+}
+
+# An ended war is destroyed only after this tick, so the check waits a day to see a pending offer for that war as invalid.
+oma_check_pending_aid = {
 	effect = {
 		every_player = {
 			limit = { has_variable = oma_aid_pending }
