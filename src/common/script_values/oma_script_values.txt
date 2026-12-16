@@ -155,7 +155,7 @@ oma_aid_gold_cost_value = {
 	}
 }
 
-# Small and Medium sit within vanilla war-support opinions (+15 supported_my_war_opinion, +30 helped_me_in_time_of_need); Large goes above them because it costs over 1,000 gold. The enemy penalty stays within vanilla supported_my_enemy_opinion (-20).
+# Small and Medium sit within vanilla war-support opinions (+15 supported_my_war_opinion, +30 helped_me_in_time_of_need); Large goes above them because it costs over 1,000 gold. The enemy penalty runs from vanilla supported_my_enemy_opinion (-20) at Small to abandoned_me_opinion (-40) at Large, because 10,000 troops can decide a war.
 oma_aid_opinion_value = {
 	value = 15
 	if = {
@@ -173,17 +173,17 @@ oma_aid_opinion_value = {
 }
 
 oma_aid_enemy_opinion_value = {
-	value = -10
+	value = -20
 	if = {
 		limit = { scope:oma_tiny = yes }
-		value = -5
+		value = -10
 	}
 	else_if = {
 		limit = { scope:oma_medium = yes }
-		value = -15
+		value = -30
 	}
 	else_if = {
 		limit = { scope:oma_large = yes }
-		value = -20
+		value = -40
 	}
 }

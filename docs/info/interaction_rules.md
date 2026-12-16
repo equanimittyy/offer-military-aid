@@ -23,6 +23,7 @@ The interaction is in `character_interactions/oma_interactions.txt`.
 | Option | Rule | Vanilla reference |
 |---|---|---|
 | Army: Tiny, Small, Medium, Large | Exactly one army must be selected. Tiny is selected when the window opens. | `character_interactions/11_gdp_merchant_interactions.txt:129` (manual exclusion) |
+| War | The player picks one war from a list, as in vanilla Offer to Join War. Only wars that the recipient leads can be picked. | `character_interactions/00_alliance.txt:2338` (`join_war_interaction`, `interface = interfere_in_war`) |
 | Ask for a Favor | Gives a hook instead of opinion. Not available when the game cannot add a favor hook on the recipient. | `character_interactions/00_prison_interactions.txt:2202` (`can_add_hook`) |
 
 ## Cost
@@ -68,12 +69,12 @@ Each army has a fixed reward. The hook acceptance bonus is the same number as th
 
 | Army | Opinion reward | Enemy war leader | Hook acceptance bonus |
 |---|---|---|---|
-| Tiny | +5 | −5 | +5 |
-| Small | +15 | −10 | +15 |
-| Medium | +30 | −15 | +30 |
-| Large | +50 | −20 | +50 |
+| Tiny | +5 | −10 | +5 |
+| Small | +15 | −20 | +15 |
+| Medium | +30 | −30 | +30 |
+| Large | +50 | −40 | +50 |
 
-Vanilla war help gives +15 (`opinion_modifiers/00_friendship_opinions.txt:40`, `supported_my_war_opinion`) or +30 (`opinion_modifiers/00_opinion_modifiers.txt:747`, `helped_me_in_time_of_need`). Aiding an enemy gives −20 (`opinion_modifiers/00_friendship_opinions.txt:56`, `supported_my_enemy_opinion`).
+Vanilla war help gives +15 (`opinion_modifiers/00_friendship_opinions.txt:40`, `supported_my_war_opinion`) or +30 (`opinion_modifiers/00_opinion_modifiers.txt:747`, `helped_me_in_time_of_need`). Aiding an enemy gives −20 (`opinion_modifiers/00_friendship_opinions.txt:56`, `supported_my_enemy_opinion`), and abandoning an ally in war gives −40 (`opinion_modifiers/00_opinion_modifiers.txt:1004`, `abandoned_me_opinion`). The enemy penalty runs between these two, because a large army can decide a war.
 
 ## Acceptance
 
@@ -85,8 +86,8 @@ With the hook reward, the recipient decides from the total of the factors below.
 |---|---|---|
 | Base: owing a favor | −50 | — |
 | Size of the army | See [Rewards](#rewards) | — |
-| Losing a war (enemy war score 25 or more) | +50 | `scripted_triggers/03_fp2_scripted_triggers.txt:193`, `script_values/03_dlc_fp2_script_values.txt:250` |
-| Winning all wars (own war score 50 or more) | −50 | `scripted_triggers/03_fp2_scripted_triggers.txt:183`, `script_values/03_dlc_fp2_script_values.txt:248` |
+| Losing the picked war (enemy war score 25 or more) | +50 | `scripted_triggers/03_fp2_scripted_triggers.txt:193`, `script_values/03_dlc_fp2_script_values.txt:250` |
+| Winning the picked war (own war score 50 or more) | −50 | `scripted_triggers/03_fp2_scripted_triggers.txt:183`, `script_values/03_dlc_fp2_script_values.txt:248` |
 | Opinion of the player | +1 per point | `character_interactions/03_fp2_interactions.txt:3600` (same pattern) |
 | Greedy trait | +20 | — |
 | Paranoid trait | −20 | — |
@@ -109,4 +110,4 @@ These happen when the recipient accepts.
 
 ## Which war
 
-When the recipient fights more than one war, the army joins a war that the recipient leads. If the recipient leads no war, the army joins one of their wars at random. The "enemy war leader" is the leader of the other side in that war.
+The army joins the war that the player picks, which the recipient leads. The "enemy war leader" is the leader of the other side in that war. If the recipient leads no war, no war can be picked and the interaction cannot be sent.

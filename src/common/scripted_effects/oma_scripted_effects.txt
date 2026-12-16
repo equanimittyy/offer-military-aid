@@ -1,22 +1,8 @@
-﻿# The war leader's war is preferred so the army fights where the recipient sets the war goal.
-oma_save_aid_war_effect = {
-	scope:recipient = {
+﻿# scope:target is the war picked in the interaction window, which the recipient leads.
+oma_save_enemy_leader_effect = {
+	scope:target = {
 		if = {
-			limit = {
-				any_character_war = { is_war_leader = scope:recipient }
-			}
-			random_character_war = {
-				limit = { is_war_leader = scope:recipient }
-				save_scope_as = oma_war
-			}
-		}
-		else = {
-			random_character_war = { save_scope_as = oma_war }
-		}
-	}
-	scope:oma_war = {
-		if = {
-			limit = { is_attacker = scope:recipient }
+			limit = { primary_attacker = scope:recipient }
 			primary_defender = { save_scope_as = oma_enemy_leader }
 		}
 		else = {
@@ -26,7 +12,7 @@ oma_save_aid_war_effect = {
 }
 
 # Run in the recipient's scope: spawn_army gives the army to the scope that runs it.
-# `war` disbands the army when scope:oma_war ends.
+# `war` disbands the army when the picked war ends.
 oma_spawn_aid_army_effect = {
 	if = {
 		limit = {
@@ -54,7 +40,7 @@ oma_spawn_aid_army_effect = {
 				stacks = oma_aid_siege_stacks_value
 			}
 			location = capital_province
-			war = scope:oma_war
+			war = scope:target
 			inheritable = no
 			name = oma_aid_army_name
 		}
@@ -85,7 +71,7 @@ oma_spawn_aid_army_effect = {
 				stacks = oma_aid_siege_stacks_value
 			}
 			location = capital_province
-			war = scope:oma_war
+			war = scope:target
 			inheritable = no
 			name = oma_aid_army_name
 		}
@@ -116,7 +102,7 @@ oma_spawn_aid_army_effect = {
 				stacks = oma_aid_siege_stacks_value
 			}
 			location = capital_province
-			war = scope:oma_war
+			war = scope:target
 			inheritable = no
 			name = oma_aid_army_name
 		}
@@ -144,7 +130,7 @@ oma_spawn_aid_army_effect = {
 				stacks = oma_aid_siege_stacks_value
 			}
 			location = capital_province
-			war = scope:oma_war
+			war = scope:target
 			inheritable = no
 			name = oma_aid_army_name
 		}

@@ -1,5 +1,7 @@
 ﻿oma_offer_military_aid_interaction = {
 	category = interaction_category_diplomacy
+	interface = interfere_in_war
+	special_interaction = interfere_in_war_interaction
 	icon = icon_gold
 	desc = oma_offer_military_aid_interaction_desc
 	greeting = positive
@@ -20,6 +22,18 @@
 			is_at_war = yes
 			NOT = { is_at_war_with = scope:actor }
 		}
+	}
+
+	has_valid_target = {
+		exists = scope:target
+	}
+
+	has_valid_target_showing_failures_only = {
+		scope:target = { is_war_leader = scope:recipient }
+	}
+
+	can_be_picked = {
+		scope:target ?= { is_war_leader = scope:recipient }
 	}
 
 	can_send = {
@@ -119,7 +133,7 @@
 	}
 
 	on_accept = {
-		oma_save_aid_war_effect = yes
+		oma_save_enemy_leader_effect = yes
 		scope:recipient = { oma_spawn_aid_army_effect = yes }
 		if = {
 			limit = { scope:oma_hook = yes }
@@ -169,14 +183,26 @@
 		}
 		modifier = {
 			add = 50
-			any_character_war = { fp2_struggle_contract_assistance_war_losing_trigger = yes }
+			trigger_if = {
+				limit = { exists = scope:target }
+				scope:target = { fp2_struggle_contract_assistance_war_losing_trigger = yes }
+			}
+			trigger_else = {
+				any_character_war = { fp2_struggle_contract_assistance_war_losing_trigger = yes }
+			}
 			desc = OA_AI_LOSING_WAR_REASON
 		}
 		modifier = {
 			add = -50
-			any_character_war = {
-				count = all # So predicted negative modifiers are treated separately
-				fp2_struggle_contract_assistance_war_winning_trigger = yes
+			trigger_if = {
+				limit = { exists = scope:target }
+				scope:target = { fp2_struggle_contract_assistance_war_winning_trigger = yes }
+			}
+			trigger_else = {
+				any_character_war = {
+					count = all # So predicted negative modifiers are treated separately
+					fp2_struggle_contract_assistance_war_winning_trigger = yes
+				}
 			}
 			desc = OA_AI_WINNING_WAR_REASON
 		}
