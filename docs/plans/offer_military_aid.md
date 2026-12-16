@@ -46,7 +46,7 @@ Every key uses the `oma_` prefix, so the mod does not collide with vanilla or ot
 
 ### Tiers
 
-One interaction. The player picks the tier with a scale picker (a slider or stepper) in the interaction window, and picks the reward with an exclusive send option. The gold cost uses vanilla scaled gold values (`minor_gold_value`, `medium_gold_value`, `major_gold_value`), so the price follows the game era and economy.
+One interaction. The player picks the tier from three send options that exclude each other, and ticks a fourth option to ask for a hook instead of opinion. The gold cost uses vanilla scaled gold values (`minor_gold_value`, `medium_gold_value`, `major_gold_value`), so the price follows the game era and economy.
 
 | Tier | Size | Opinion reward |
 |---|---|---|
@@ -82,24 +82,13 @@ War selection: when the recipient fights more than one war, use the war where th
 
 AI rulers do not use the interaction in the first release.
 
-## Technical risks: verify against vanilla files first
+## Technical findings
 
-1. The tier scale picker. Vanilla character interactions have no known numeric picker. Check the vanilla interaction GUI (`gui/window_character_interaction.gui` or similar) and interactions for any amount or slider pattern. If none exists, the picker needs a custom GUI widget. A custom widget overrides a vanilla GUI file, so it conflicts with any other mod that changes the same file (UI mods are common). Fallback options, decided with the user after the spike: (a) three interactions (one for each tier) in one category; (b) a GUI override, accepting the compatibility cost.
-2. `auto_accept` with a trigger that reads a send option. Confirm a vanilla interaction does this.
-3. `spawn_army` with `war =`: confirm the army disbands at war end in 1.20, and confirm the owner is the recipient when the effect runs in the recipient scope.
-4. Confirm the vanilla men-at-arms type keys and the `has_cultural_era_or_later` trigger name in 1.20.
+The spike against the vanilla files settled the open risks. The results are in [ck3_script_findings.md](../info/ck3_script_findings.md). In short:
 
-### Vanilla files needed for the spike
-
-Copy these folders from the CK3 install (`.../Crusader Kings III/game/`) into `/workspace/temp/vanilla/`. The `temp/` folder is gitignored, so Paradox files are never committed.
-
-- `common/character_interactions/`
-- `common/men_at_arms_types/`
-- `common/script_values/`
-- `common/scripted_effects/`
-- `common/culture/eras/`
-- `gui/` (only the files whose names contain `interaction`)
-- `localization/english/` is not needed.
+- The tier picker is three tier options that exclude each other through `is_valid`, plus one hook toggle. A real slider would need a GUI override, so it is not used.
+- `cost` and `auto_accept` read the option flags.
+- `spawn_army` with `war =` binds the army to the war. Disbanding at the end of the war is still to be confirmed in game.
 
 ## Validation
 
@@ -115,11 +104,9 @@ Copy these folders from the CK3 install (`.../Crusader Kings III/game/`) into `/
 
 ## Steps
 
-1. Repo bootstrap: `CLAUDE.md` from the template, `.gitignore` rules, delete `setup.md`.
-2. Spike the four technical risks against the vanilla game files; record the results in `docs/info/`.
-3. Install the `ck3-tiger` binary from its GitHub releases into `/workspace/temp/tools/`.
-4. Scaffold the mod folder and `descriptor.mod`.
-5. Script values, opinion modifiers and the era composition effects.
-6. Interaction, scripted triggers, side effects.
-7. Localization.
-8. Lint with `ck3-tiger`, then run the manual test cases in game.
+1. Install the `ck3-tiger` binary from its GitHub releases into `/workspace/temp/tools/`.
+2. Scaffold the mod folder and `descriptor.mod`.
+3. Script values, opinion modifiers and the era composition effects.
+4. Interaction, scripted triggers, side effects.
+5. Localization.
+6. Lint with `ck3-tiger`, then run the manual test cases in game.
