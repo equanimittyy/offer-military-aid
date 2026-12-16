@@ -224,6 +224,54 @@ oma_aid_enemy_war_score_value = {
 	}
 }
 
+# Each side's total max_military_strength in the picked war, as vanilla war_attacker_total_strength_value counts it.
+oma_aid_own_strength_value = {
+	value = 0
+	scope:actor.var:oma_aid_war = {
+		if = {
+			limit = {
+				scope:recipient = { is_attacker_in_war = prev }
+			}
+			add = war_attacker_total_strength_value
+		}
+		else = {
+			add = war_defender_total_strength_value
+		}
+	}
+}
+
+oma_aid_enemy_strength_value = {
+	value = 0
+	scope:actor.var:oma_aid_war = {
+		if = {
+			limit = {
+				scope:recipient = { is_attacker_in_war = prev }
+			}
+			add = war_defender_total_strength_value
+		}
+		else = {
+			add = war_attacker_total_strength_value
+		}
+	}
+}
+
+# The minimum stops a division by zero when one side has no soldiers.
+oma_aid_enemy_strength_ratio_value = {
+	value = oma_aid_enemy_strength_value
+	divide = {
+		value = oma_aid_own_strength_value
+		min = 1
+	}
+}
+
+oma_aid_own_strength_ratio_value = {
+	value = oma_aid_own_strength_value
+	divide = {
+		value = oma_aid_enemy_strength_value
+		min = 1
+	}
+}
+
 oma_aid_enemy_opinion_value = {
 	value = -20
 	if = {

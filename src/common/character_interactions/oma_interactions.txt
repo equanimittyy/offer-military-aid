@@ -159,6 +159,46 @@ oma_military_aid_reward_interaction = {
 			oma_aid_enemy_war_score_value < 0
 			desc = OA_AI_WINNING_WAR_REASON
 		}
+		modifier = {
+			add = 25
+			exists = scope:actor.var:oma_aid_war
+			oma_aid_enemy_strength_ratio_value >= 1.25
+			oma_aid_enemy_strength_ratio_value < 2
+			desc = OMA_AI_OUTNUMBERED_REASON
+		}
+		modifier = {
+			add = 50
+			exists = scope:actor.var:oma_aid_war
+			oma_aid_enemy_strength_ratio_value >= 2
+			oma_aid_enemy_strength_ratio_value < 3
+			desc = OMA_AI_HEAVILY_OUTNUMBERED_REASON
+		}
+		modifier = {
+			add = 75
+			exists = scope:actor.var:oma_aid_war
+			oma_aid_enemy_strength_ratio_value >= 3
+			desc = OMA_AI_VASTLY_OUTNUMBERED_REASON
+		}
+		modifier = {
+			add = -25
+			exists = scope:actor.var:oma_aid_war
+			oma_aid_own_strength_ratio_value >= 1.25
+			oma_aid_own_strength_ratio_value < 2
+			desc = OMA_AI_OUTNUMBERS_REASON
+		}
+		modifier = {
+			add = -50
+			exists = scope:actor.var:oma_aid_war
+			oma_aid_own_strength_ratio_value >= 2
+			oma_aid_own_strength_ratio_value < 3
+			desc = OMA_AI_HEAVILY_OUTNUMBERS_REASON
+		}
+		modifier = {
+			add = -75
+			exists = scope:actor.var:oma_aid_war
+			oma_aid_own_strength_ratio_value >= 3
+			desc = OMA_AI_VASTLY_OUTNUMBERS_REASON
+		}
 		opinion_modifier = {
 			who = scope:recipient
 			opinion_target = scope:actor

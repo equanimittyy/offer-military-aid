@@ -93,12 +93,18 @@ With the hook reward, the recipient decides from the total of the factors below.
 | Size of the army | See [Rewards](#rewards) | — |
 | Losing the picked war | +1 per point of enemy war score | `character_interactions/00_war.txt:587` (war score added point for point) |
 | Winning the picked war | −1 per point of own war score | Same as above |
+| Enemy side 1.25 to 2 times as strong | +25 | `character_interactions/03_fp2_interactions.txt:3644` (same idea, other tiers) |
+| Enemy side 2 to 3 times as strong | +50 | Same as above |
+| Enemy side 3 or more times as strong | +75 | Same as above |
+| Recipient's side 1.25 to 2 times as strong | −25 | Same as above |
+| Recipient's side 2 to 3 times as strong | −50 | Same as above |
+| Recipient's side 3 or more times as strong | −75 | Same as above |
 | Opinion of the player | +0.5 per point | `character_interactions/03_fp2_interactions.txt:3600` (same pattern) |
 | Greedy trait | +20 | — |
 | Paranoid trait | −20 | — |
 | Arrogant trait | −30 | — |
 
-The losing and winning factors use the tooltip text of the vanilla `contract_assistance_interaction`. The war score comes from `oma_aid_enemy_war_score_value` in `script_values/oma_script_values.txt`.
+The losing and winning factors use the tooltip text of the vanilla `contract_assistance_interaction`. The war score comes from `oma_aid_enemy_war_score_value` in `script_values/oma_script_values.txt`. A side's strength is the total `max_military_strength` of every character on that side, as the vanilla `war_attacker_total_strength_value` counts it (`script_values/00_war_values.txt:1055`). The army that the player sends is not counted.
 
 ## Results
 
