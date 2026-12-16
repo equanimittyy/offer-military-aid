@@ -32,6 +32,13 @@
 		scope:target ?= { is_war_leader = scope:recipient }
 	}
 
+	can_send = {
+		custom_tooltip = {
+			text = oma_aid_offer_pending_tt
+			NOT = { scope:actor = { has_variable = oma_aid_pending } }
+		}
+	}
+
 	auto_accept = yes
 
 	# The war-picker window shows no send options. An event picks the army size, then opens oma_military_aid_reward_interaction in the standard window for the reward.
@@ -101,8 +108,17 @@ oma_military_aid_reward_interaction = {
 		scope:oma_opinion = yes
 	}
 
+	# A delayed AI answer lets the war end first, and the engine then drops the offer without running on_decline, so the gold is never refunded.
+	ai_instant_response = yes
+
 	cost = {
 		gold = oma_aid_gold_cost_value
+	}
+
+	on_send = {
+		hidden_effect = {
+			scope:actor = { oma_mark_aid_pending_effect = yes }
+		}
 	}
 
 	on_accept = {

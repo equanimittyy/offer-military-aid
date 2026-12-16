@@ -102,3 +102,46 @@ oma_military_aid.0101 = {
 		name = oma_military_aid.0101.a
 	}
 }
+
+# A pending offer that the recipient can no longer accept is dropped by the engine without on_accept or on_decline, so this event refunds it.
+# A check scheduled for an earlier offer can fire while a newer offer is pending, so an offer is refunded only when its own answer window is over or its war is.
+oma_military_aid.0102 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		has_variable = oma_aid_pending
+	}
+
+	immediate = {
+		save_scope_as = actor
+		var:oma_aid_recipient = { save_scope_as = recipient }
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_variable = oma_aid_answer_window }
+					NOT = { var:oma_aid_war ?= { is_war_leader = scope:recipient } }
+				}
+			}
+			add_gold = oma_aid_gold_cost_value
+			oma_clear_aid_choice_effect = yes
+			trigger_event = oma_military_aid.0103
+		}
+	}
+}
+
+oma_military_aid.0103 = {
+	type = letter_event
+	opening = {
+		desc = call_ally.0100.opening
+	}
+	desc = oma_military_aid.0103.desc
+	sender = {
+		character = scope:recipient
+		animation = sadness
+	}
+
+	option = {
+		name = oma_military_aid.0103.a
+	}
+}

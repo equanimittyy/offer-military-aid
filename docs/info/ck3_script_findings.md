@@ -18,6 +18,18 @@ An option trigger runs before that option's effects, so the army choice checks e
 
 Other `spawn_army` parameters used in vanilla: `men_at_arms` (with `type` and `stacks`), `levies`, `location`, `name`, `inheritable`, `uses_supply`, `origin`, `save_scope_as`. The character scope that runs the effect owns the army.
 
+## Pending interactions
+
+The cost of an interaction is taken when it is sent (`common/character_interactions/_character_interactions.info:515`). An AI recipient waits some days before it answers, unless the interaction has `ai_instant_response = yes` (`_character_interactions.info:527`). A recipient that does not answer lets the interaction expire after `CHARACTER_INTERACTION_EXPIRATION_DAYS = 60` days (`common/defines/00_defines.txt:552`).
+
+When an interaction can no longer be sent at the time of the answer, the engine drops it as "no longer valid" (`INTERACTION_NO_LONGER_VALID`). It then runs neither `on_accept` nor `on_decline`, and the interaction has no hook for this case. The only hooks are `on_send`, `on_accept`, `on_decline`, `on_blocked_effect`, `on_auto_accept` and the intermediary hooks (`_character_interactions.info:409-440`). Whether the engine returns the cost of a dropped interaction is not confirmed.
+
+## Adding to vanilla on_actions
+
+A mod can add to a vanilla on_action from its own file, but a second `effect` or `trigger` block for the same on_action is a conflict. The supported way is an `on_actions = { <mod on_action> }` entry, with the effect in the mod's own on_action (`common/on_action/_on_actions.info`, MODDING INFO).
+
+A war end runs exactly one of `on_war_won_attacker`, `on_war_won_defender`, `on_war_white_peace` or `on_war_invalidated` (`common/on_action/war_on_actions.txt`), with `scope:war`. The war is destroyed between that tick and the next (comment at `war_on_actions.txt:1310`).
+
 ## Eras and men-at-arms types
 
 - Era trigger: `has_cultural_era_or_later = <era>`, run in culture scope.

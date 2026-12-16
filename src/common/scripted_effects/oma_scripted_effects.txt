@@ -192,4 +192,32 @@ oma_clear_aid_choice_effect = {
 	remove_variable = oma_aid_war
 	remove_variable = oma_aid_recipient
 	remove_variable = oma_aid_size
+	remove_variable = oma_aid_pending
+	remove_variable = oma_aid_answer_window
+}
+
+# Run in the actor's scope when the reward window is sent. A human recipient can answer up to CHARACTER_INTERACTION_EXPIRATION_DAYS (60) later, so the offer drops the 7-day expiry and stays until it resolves.
+# The engine has no hook for a dropped offer, so oma_military_aid.0102 checks after each war end and after the answer window, and refunds an offer that can no longer be accepted.
+oma_mark_aid_pending_effect = {
+	set_variable = {
+		name = oma_aid_war
+		value = var:oma_aid_war
+	}
+	set_variable = {
+		name = oma_aid_recipient
+		value = var:oma_aid_recipient
+	}
+	set_variable = {
+		name = oma_aid_size
+		value = var:oma_aid_size
+	}
+	set_variable = oma_aid_pending
+	set_variable = {
+		name = oma_aid_answer_window
+		days = 60
+	}
+	trigger_event = {
+		id = oma_military_aid.0102
+		days = 61
+	}
 }

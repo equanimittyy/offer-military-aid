@@ -1,0 +1,29 @@
+﻿# Appended through on_actions, not effect, so the vanilla effect blocks of these on_actions stay intact (common/on_action/_on_actions.info, MODDING INFO).
+on_war_won_attacker = {
+	on_actions = { oma_on_war_ended }
+}
+
+on_war_won_defender = {
+	on_actions = { oma_on_war_ended }
+}
+
+on_war_white_peace = {
+	on_actions = { oma_on_war_ended }
+}
+
+on_war_invalidated = {
+	on_actions = { oma_on_war_ended }
+}
+
+# The war is destroyed only after this tick, so the check waits a day to see a pending offer for this war as invalid.
+oma_on_war_ended = {
+	effect = {
+		every_player = {
+			limit = { has_variable = oma_aid_pending }
+			trigger_event = {
+				id = oma_military_aid.0102
+				days = 1
+			}
+		}
+	}
+}

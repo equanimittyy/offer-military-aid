@@ -28,7 +28,18 @@ The player makes three choices in order, in three windows. The war-picker window
 | Event `oma_military_aid.0001` (`src/events/oma_military_aid_events.txt`) | Army: Tiny, Small, Medium, Large, or cancel | An army is unavailable when the player has less gold than its price. | `game/events/birth_events.txt:2282` (`show_as_unavailable`) |
 | Standard window (`oma_military_aid_reward_interaction`) | Reward: "Request nothing at all" (opinion, selected when the window opens) or "Request a weak hook" (favor hook), worded as vanilla `pay_treasury_debt_interaction`. Exactly one is selected. | The hook option is unavailable when the game cannot add a favor hook on the recipient. The offer cannot be sent when the recipient no longer leads the war. | `character_interactions/00_prison_interactions.txt:2202` (`can_add_hook`), `game/events/dlc/ep3/ep3_contract_events.txt:2184` (`open_interaction_window`) |
 
-The event stores the war, the recipient and the army on the player as variables for 7 days, then opens the reward window. The reward interaction is hidden (`hidden = yes`), so it never appears in the interaction menu, and closing its window ends the offer. Accepting or refusing the offer removes the variables; otherwise the next offer overwrites them, or they expire.
+The event stores the war, the recipient and the army on the player as variables for 7 days, then opens the reward window. The reward interaction is hidden (`hidden = yes`), so it never appears in the interaction menu, and closing its window ends the offer. Accepting or refusing the offer removes the variables; otherwise the next offer overwrites them, or they expire. Sending the offer removes the 7-day limit (see [Pending offer](#pending-offer)).
+
+## Pending offer
+
+A sent offer is pending until the recipient answers. An AI recipient answers on the day of sending. A human recipient can take up to 60 days (`CHARACTER_INTERACTION_EXPIRATION_DAYS` in `defines/00_defines.txt:552`).
+
+| Rule | Value |
+|---|---|
+| One at a time | The player cannot send a new offer while one is pending. The war picker shows the reason. |
+| Stored offer | Sending stores the war, the recipient and the army without an expiry date (`oma_mark_aid_pending_effect`). The answer reads them. |
+| Dropped offer | If the recipient can no longer accept the offer (the war ended, the recipient no longer leads it, or 60 days passed), the player gets the gold back and a letter from the recipient (events `oma_military_aid.0102` and `oma_military_aid.0103`). |
+| When the check runs | One day after any war ends (`common/on_action/oma_on_actions.txt`), and 61 days after sending. |
 
 ## Cost
 
@@ -85,7 +96,7 @@ Vanilla war help gives +15 (`opinion_modifiers/00_friendship_opinions.txt:40`, `
 
 The war picker is always accepted. With the opinion reward, the reward window is always accepted.
 
-With the hook reward, the recipient decides from the total of the factors below. The reward window shows "Will accept" or "Will not accept" and the breakdown before sending. The game does not let the player send an offer that an AI recipient will refuse (`character_interactions/_character_interactions.info:800`), so only a human recipient can refuse and trigger the gold refund.
+With the hook reward, the recipient decides from the total of the factors below. The reward window shows "Will accept" or "Will not accept" and the breakdown before sending. The game does not let the player send an offer that an AI recipient will refuse (`character_interactions/_character_interactions.info:800`), so only a human recipient can refuse and trigger the gold refund. An AI recipient answers on the day of sending (`ai_instant_response`), so the war cannot end before the answer.
 
 | Factor | Value | Vanilla reference |
 |---|---|---|

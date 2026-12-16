@@ -53,3 +53,6 @@
  oma_funded_enemy_cb_white_peace_desc:0 "[defender.GetShortUIName|U] pay[_s( defender )] no war reparations."
  oma_funded_enemy_cb_defeat_desc_defender:0 "$oma_funded_enemy_cb_white_peace_desc_defender$"
  oma_funded_enemy_cb_defeat_desc:0 "$oma_funded_enemy_cb_white_peace_desc$"
+ oma_aid_offer_pending_tt:0 "You already have an offer of military aid awaiting an answer"
+ oma_military_aid.0103.desc:0 "Your aid reached me too late to be of use. I return your gold to you."
+ oma_military_aid.0103.a:0 "A pity."
