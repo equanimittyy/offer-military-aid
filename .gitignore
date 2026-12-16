@@ -8,3 +8,5 @@ desktop.ini
 *.zip
 
 .devcontainer/.env
+
+dist/
