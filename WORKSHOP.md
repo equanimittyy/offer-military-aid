@@ -11,7 +11,7 @@ You can now sway the outcome of wars you are not fighting in!
 [list]
 [*]Four army sizes, priced by era - so expect it to be a bit more balanced as the game goes on.
 [*]Obtain goodwill or hooks for aiding a ruler in their war.
-[*]Enemies may retaliate! Be warned.
+[*]Enemies of your beneficiaries may retaliate against you! Be warned.
 [/list]
 
 [img]{compatibility}[/img]
