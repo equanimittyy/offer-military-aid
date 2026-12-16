@@ -4,7 +4,7 @@
 
 A Crusader Kings III (CK3) mod. It adds one character interaction: the player pays gold to give a ruler at war an army of hired troops. The army disbands when that war ends. The player picks the reward: opinion of the player (always accepted, scaled by the gold paid) or a favor hook on the recipient (the recipient must accept). The vanilla script facts the mod depends on are in [docs/info/ck3_script_findings.md](docs/info/ck3_script_findings.md).
 
-The mod is for CK3 players on the current patch (1.20.x). "Done well" means it loads with no entries in `error.log`, overrides no vanilla file, and runs beside other mods without conflict.
+The mod is for CK3 players on the current patch (1.21.x). "Done well" means it loads with no entries in `error.log`, overrides no vanilla file, and runs beside other mods without conflict.
 
 ## Principles
 
