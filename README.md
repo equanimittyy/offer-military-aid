@@ -20,7 +20,7 @@ The mod overrides no vanilla file. Every key has the `oma_` prefix.
 
 ## License
 
-The mod's own work is under the MIT License. See [LICENSE](LICENSE). The `dist` zip includes the license file. The third-party items in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) keep their own terms.
+The mod's own work is under the MIT License. See [LICENSE](LICENSE). The `dist` zip includes the license file and the third-party notices. The third-party items in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) keep their own terms.
 
 ## Credits
 
