@@ -1,112 +1,80 @@
 ﻿# All values read the option flags of oma_offer_military_aid_interaction, so they are valid only inside it.
 
-oma_aid_soldiers_value = {
-	value = 1000
-	if = {
-		limit = { scope:oma_medium = yes }
-		value = 3000
-	}
-	else_if = {
-		limit = { scope:oma_large = yes }
-		value = 5000
-	}
-	else_if = {
-		limit = { scope:oma_huge = yes }
-		value = 10000
-	}
-}
-
-# Professional stacks of 100 soldiers: infantry and pikemen 20% each, ranged and cavalry 30% each.
+# Men-at-arms stacks of 100 soldiers: about 20% infantry, 20% pikemen, 30% ranged and 30% cavalry.
 oma_aid_infantry_stacks_value = {
-	value = 2
+	value = 5
 	if = {
 		limit = { scope:oma_medium = yes }
-		value = 6
-	}
-	else_if = {
-		limit = { scope:oma_large = yes }
 		value = 10
 	}
 	else_if = {
-		limit = { scope:oma_huge = yes }
+		limit = { scope:oma_large = yes }
 		value = 20
 	}
 }
 
 oma_aid_pikemen_stacks_value = {
-	value = oma_aid_infantry_stacks_value
-}
-
-oma_aid_ranged_stacks_value = {
-	value = 3
+	value = 5
 	if = {
 		limit = { scope:oma_medium = yes }
-		value = 9
+		value = 10
 	}
 	else_if = {
 		limit = { scope:oma_large = yes }
+		value = 20
+	}
+}
+
+oma_aid_ranged_stacks_value = {
+	value = 8
+	if = {
+		limit = { scope:oma_medium = yes }
 		value = 15
 	}
 	else_if = {
-		limit = { scope:oma_huge = yes }
+		limit = { scope:oma_large = yes }
 		value = 30
 	}
 }
 
 oma_aid_cavalry_stacks_value = {
-	value = oma_aid_ranged_stacks_value
+	value = 7
+	if = {
+		limit = { scope:oma_medium = yes }
+		value = 15
+	}
+	else_if = {
+		limit = { scope:oma_large = yes }
+		value = 30
+	}
 }
 
 # Stacks of 10 engines.
 oma_aid_siege_stacks_value = {
-	value = 1
+	value = 2
 	if = {
 		limit = { scope:oma_medium = yes }
-		value = 2
-	}
-	else_if = {
-		limit = { scope:oma_large = yes }
 		value = 3
 	}
 	else_if = {
-		limit = { scope:oma_huge = yes }
+		limit = { scope:oma_large = yes }
 		value = 4
 	}
 }
 
-# Prices are vanilla mercenary rates for these armies, rounded to 50: half the men-at-arms recruit cost (MAA_COST_RATIO in defines), and 60% of the levy rate (LEVY_COST_PER_100_SOLDIERS), because at the full rate levies cost almost as much as professionals. Recompute them when the army make-up changes.
+# Prices are vanilla mercenary rates for these armies, rounded to 50: half the men-at-arms recruit cost (MAA_COST_RATIO in defines). Recompute them when the army make-up changes.
 oma_aid_gold_cost_value = {
 	if = {
-		limit = { scope:oma_levies = yes }
-		value = 50
-		if = {
-			limit = { scope:oma_medium = yes }
-			value = 200
-		}
-		else_if = {
-			limit = { scope:oma_large = yes }
-			value = 350
-		}
-		else_if = {
-			limit = { scope:oma_huge = yes }
-			value = 700
-		}
-	}
-	else_if = {
 		limit = {
 			scope:actor.culture = { has_cultural_era_or_later = culture_era_late_medieval }
 		}
-		value = 200
+		value = 500
 		if = {
 			limit = { scope:oma_medium = yes }
-			value = 650
-		}
-		else_if = {
-			limit = { scope:oma_large = yes }
 			value = 1050
 		}
 		else_if = {
-			limit = { scope:oma_huge = yes }
+			limit = { scope:oma_large = yes }
 			value = 2050
 		}
 	}
@@ -114,17 +82,13 @@ oma_aid_gold_cost_value = {
 		limit = {
 			scope:actor.culture = { has_cultural_era_or_later = culture_era_high_medieval }
 		}
-		value = 150
+		value = 400
 		if = {
 			limit = { scope:oma_medium = yes }
-			value = 450
-		}
-		else_if = {
-			limit = { scope:oma_large = yes }
 			value = 800
 		}
 		else_if = {
-			limit = { scope:oma_huge = yes }
+			limit = { scope:oma_large = yes }
 			value = 1550
 		}
 	}
@@ -132,72 +96,50 @@ oma_aid_gold_cost_value = {
 		limit = {
 			scope:actor.culture = { has_cultural_era_or_later = culture_era_early_medieval }
 		}
-		value = 150
+		value = 350
 		if = {
 			limit = { scope:oma_medium = yes }
-			value = 400
-		}
-		else_if = {
-			limit = { scope:oma_large = yes }
 			value = 700
 		}
 		else_if = {
-			limit = { scope:oma_huge = yes }
+			limit = { scope:oma_large = yes }
 			value = 1350
 		}
 	}
 	else = {
-		value = 100
+		value = 300
 		if = {
 			limit = { scope:oma_medium = yes }
-			value = 350
-		}
-		else_if = {
-			limit = { scope:oma_large = yes }
 			value = 600
 		}
 		else_if = {
-			limit = { scope:oma_huge = yes }
+			limit = { scope:oma_large = yes }
 			value = 1200
 		}
 	}
 }
 
-# The reward follows the gold paid, so cheap levies cannot buy the same opinion or hook as professionals.
-oma_aid_reward_band_value = {
-	value = 0
-	if = {
-		limit = { oma_aid_gold_cost_value >= 1200 }
-		value = 4
-	}
-	else_if = {
-		limit = { oma_aid_gold_cost_value >= 600 }
-		value = 3
-	}
-	else_if = {
-		limit = { oma_aid_gold_cost_value >= 200 }
-		value = 2
-	}
-	else_if = {
-		limit = { oma_aid_gold_cost_value >= 100 }
-		value = 1
-	}
-}
-
+# Small and Medium sit within vanilla war-support opinions (+15 supported_my_war_opinion, +30 helped_me_in_time_of_need); Large goes above them because it costs over 1,000 gold. The enemy penalty stays within vanilla supported_my_enemy_opinion (-20).
 oma_aid_opinion_value = {
-	value = oma_aid_reward_band_value
-	multiply = 15
-	min = 10
+	value = 15
+	if = {
+		limit = { scope:oma_medium = yes }
+		value = 30
+	}
+	else_if = {
+		limit = { scope:oma_large = yes }
+		value = 50
+	}
 }
 
 oma_aid_enemy_opinion_value = {
-	value = oma_aid_reward_band_value
-	multiply = -10
-	max = -5
-}
-
-oma_aid_ai_reward_value = {
-	value = oma_aid_reward_band_value
-	multiply = 15
-	min = 10
+	value = -10
+	if = {
+		limit = { scope:oma_medium = yes }
+		value = -15
+	}
+	else_if = {
+		limit = { scope:oma_large = yes }
+		value = -20
+	}
 }

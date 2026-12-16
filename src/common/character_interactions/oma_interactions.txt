@@ -24,11 +24,7 @@
 	can_send = {
 		custom_tooltip = {
 			text = interactions_general.tt.must_select_one_option
-			oma_aid_size_selected_trigger = yes
-		}
-		custom_tooltip = {
-			text = interactions_general.tt.must_select_one_option
-			oma_aid_quality_selected_trigger = yes
+			oma_aid_army_selected_trigger = yes
 		}
 	}
 
@@ -45,7 +41,6 @@
 				all_false = {
 					scope:oma_medium = yes
 					scope:oma_large = yes
-					scope:oma_huge = yes
 				}
 			}
 		}
@@ -61,7 +56,6 @@
 				all_false = {
 					scope:oma_small = yes
 					scope:oma_large = yes
-					scope:oma_huge = yes
 				}
 			}
 		}
@@ -77,52 +71,6 @@
 				all_false = {
 					scope:oma_small = yes
 					scope:oma_medium = yes
-					scope:oma_huge = yes
-				}
-			}
-		}
-	}
-
-	send_option = {
-		flag = oma_huge
-		localization = oma_aid_huge
-		current_description = oma_aid_huge_desc
-		is_valid = {
-			custom_tooltip = {
-				text = interactions_general.tt.only_one_request
-				all_false = {
-					scope:oma_small = yes
-					scope:oma_medium = yes
-					scope:oma_large = yes
-				}
-			}
-		}
-	}
-
-	send_option = {
-		flag = oma_professional
-		localization = oma_aid_professional
-		current_description = oma_aid_professional_desc
-		starts_enabled = { always = yes }
-		is_valid = {
-			custom_tooltip = {
-				text = interactions_general.tt.only_one_request
-				all_false = {
-					scope:oma_levies = yes
-				}
-			}
-		}
-	}
-
-	send_option = {
-		flag = oma_levies
-		localization = oma_aid_levies
-		current_description = oma_aid_levies_desc
-		is_valid = {
-			custom_tooltip = {
-				text = interactions_general.tt.only_one_request
-				all_false = {
-					scope:oma_professional = yes
 				}
 			}
 		}
@@ -196,7 +144,7 @@
 	ai_accept = {
 		base = -50
 		modifier = {
-			add = oma_aid_ai_reward_value
+			add = oma_aid_opinion_value
 			desc = OMA_AI_AID_VALUE_REASON
 		}
 		modifier = {

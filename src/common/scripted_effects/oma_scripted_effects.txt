@@ -29,16 +29,6 @@ oma_save_aid_war_effect = {
 # `war` disbands the army when scope:oma_war ends.
 oma_spawn_aid_army_effect = {
 	if = {
-		limit = { scope:oma_levies = yes }
-		spawn_army = {
-			levies = oma_aid_soldiers_value
-			location = capital_province
-			war = scope:oma_war
-			inheritable = no
-			name = oma_aid_army_name
-		}
-	}
-	else_if = {
 		limit = {
 			scope:actor.culture = { has_cultural_era_or_later = culture_era_late_medieval }
 		}
