@@ -69,12 +69,12 @@ Each army has a fixed reward. The hook acceptance bonus is the same number as th
 
 | Army | Opinion reward | Enemy war leader | Hook acceptance bonus |
 |---|---|---|---|
-| Tiny | +5 | −10 | +5 |
-| Small | +15 | −20 | +15 |
+| Tiny | +10 | −10 | +10 |
+| Small | +20 | −20 | +20 |
 | Medium | +30 | −30 | +30 |
-| Large | +50 | −40 | +50 |
+| Large | +50 | −50 | +50 |
 
-Vanilla war help gives +15 (`opinion_modifiers/00_friendship_opinions.txt:40`, `supported_my_war_opinion`) or +30 (`opinion_modifiers/00_opinion_modifiers.txt:747`, `helped_me_in_time_of_need`). Aiding an enemy gives −20 (`opinion_modifiers/00_friendship_opinions.txt:56`, `supported_my_enemy_opinion`), and abandoning an ally in war gives −40 (`opinion_modifiers/00_opinion_modifiers.txt:1004`, `abandoned_me_opinion`). The enemy penalty runs between these two, because a large army can decide a war.
+Vanilla war help gives +15 (`opinion_modifiers/00_friendship_opinions.txt:40`, `supported_my_war_opinion`) or +30 (`opinion_modifiers/00_opinion_modifiers.txt:747`, `helped_me_in_time_of_need`). Aiding an enemy gives −20 (`opinion_modifiers/00_friendship_opinions.txt:56`, `supported_my_enemy_opinion`), and abandoning an ally in war gives −40 (`opinion_modifiers/00_opinion_modifiers.txt:1004`, `abandoned_me_opinion`). The enemy penalty is the same size as the opinion reward for every army, so aid never earns more ill will than good will. Large goes above all vanilla war opinions because it costs over 1,000 gold and 10,000 troops can decide a war.
 
 ## Acceptance
 
