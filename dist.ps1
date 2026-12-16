@@ -1,4 +1,4 @@
-# Packs src/ into dist/offer_military_aid_<version>.zip, with the version from src/descriptor.mod.
+# Packs src/ and LICENSE into dist/offer_military_aid_<version>.zip, with the version from src/descriptor.mod.
 # The zip holds one top folder, "Offer Military Aid", so it extracts into a single mod folder.
 $ErrorActionPreference = 'Stop'
 
@@ -30,6 +30,9 @@ try {
             $zip, $_.FullName, "$modFolder/$relative",
             [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
     }
+    [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+        $zip, (Join-Path $root 'LICENSE'), "$modFolder/LICENSE",
+        [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
 }
 finally {
     $zip.Dispose()
