@@ -11,6 +11,7 @@ The interaction is in `character_interactions/oma_interactions.txt`.
 | Rule | Vanilla reference |
 |---|---|
 | Only a player can use it. The AI never sends it. | — |
+| The player holds land. | `character_interactions/_character_interactions.info:255` (actor-only checks go in `is_available`) |
 | The recipient is not the player. | — |
 | The recipient holds land, so the army has a capital to spawn at. | — |
 | The recipient is at war. | `character_interactions/03_fp2_interactions.txt:3313` (`contract_assistance_interaction`) |
@@ -83,7 +84,7 @@ With the hook reward, the recipient decides from the total of the factors below.
 | Factor | Value | Vanilla reference |
 |---|---|---|
 | Base: owing a favor | −50 | — |
-| Value of the aid | See [Rewards](#rewards) | — |
+| Size of the army | See [Rewards](#rewards) | — |
 | Losing a war (enemy war score 25 or more) | +50 | `scripted_triggers/03_fp2_scripted_triggers.txt:193`, `script_values/03_dlc_fp2_script_values.txt:250` |
 | Winning all wars (own war score 50 or more) | −50 | `scripted_triggers/03_fp2_scripted_triggers.txt:183`, `script_values/03_dlc_fp2_script_values.txt:248` |
 | Opinion of the player | +1 per point | `character_interactions/03_fp2_interactions.txt:3600` (same pattern) |

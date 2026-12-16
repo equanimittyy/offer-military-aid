@@ -9,6 +9,7 @@
 
 	is_available = {
 		is_ai = no
+		is_landed = yes
 	}
 
 	# is_at_war_with also covers a war where the actor is only an ally of the recipient's enemy.
