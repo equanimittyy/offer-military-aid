@@ -1,5 +1,6 @@
 ﻿oma_aid_army_selected_trigger = {
 	OR = {
+		scope:oma_tiny = yes
 		scope:oma_small = yes
 		scope:oma_medium = yes
 		scope:oma_large = yes

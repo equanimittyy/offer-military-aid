@@ -21,7 +21,7 @@ The interaction is in `character_interactions/oma_interactions.txt`.
 
 | Option | Rule | Vanilla reference |
 |---|---|---|
-| Army: Small, Medium, Large | Exactly one army must be selected. Small is selected when the window opens. | `character_interactions/11_gdp_merchant_interactions.txt:129` (manual exclusion) |
+| Army: Tiny, Small, Medium, Large | Exactly one army must be selected. Tiny is selected when the window opens. | `character_interactions/11_gdp_merchant_interactions.txt:129` (manual exclusion) |
 | Ask for a Favor | Gives a hook instead of opinion. Not available when the game cannot add a favor hook on the recipient. | `character_interactions/00_prison_interactions.txt:2202` (`can_add_hook`) |
 
 ## Cost
@@ -32,6 +32,7 @@ Every army is men-at-arms with siege engines.
 
 | Army | Soldiers | Men-at-arms stacks (infantry / pikemen / ranged / cavalry) | Siege stacks |
 |---|---|---|---|
+| Tiny | 1,000 | 2 / 2 / 3 / 3 | 1 |
 | Small | 2,500 | 5 / 5 / 8 / 7 | 2 |
 | Medium | 5,000 | 10 / 10 / 15 / 15 | 3 |
 | Large | 10,000 | 20 / 20 / 30 / 30 | 4 |
@@ -47,12 +48,12 @@ One men-at-arms stack is 100 soldiers. One siege stack is 10 engines. Pikemen (`
 
 The prices are fixed numbers in the mod. They were calculated once from vanilla mercenary prices and rounded to the nearest 50. Each price is half the vanilla recruit cost of every stack, with no separate upkeep, as a mercenary company charges for its men-at-arms. Siege engines are the cheapest type, the onager, until the high medieval era, which uses the trebuchet.
 
-| Era | Small | Medium | Large |
-|---|---|---|---|
-| Tribal | 300 | 600 | 1,200 |
-| Early medieval | 350 | 700 | 1,350 |
-| High medieval | 400 | 800 | 1,550 |
-| Late medieval | 500 | 1,050 | 2,050 |
+| Era | Tiny | Small | Medium | Large |
+|---|---|---|---|---|
+| Tribal | 100 | 300 | 600 | 1,200 |
+| Early medieval | 150 | 350 | 700 | 1,350 |
+| High medieval | 150 | 400 | 800 | 1,550 |
+| Late medieval | 200 | 500 | 1,050 | 2,050 |
 
 | Rule | Mod file | Vanilla reference |
 |---|---|---|
@@ -66,6 +67,7 @@ Each army has a fixed reward. The hook acceptance bonus is the same number as th
 
 | Army | Opinion reward | Enemy war leader | Hook acceptance bonus |
 |---|---|---|---|
+| Tiny | +5 | −5 | +5 |
 | Small | +15 | −10 | +15 |
 | Medium | +30 | −15 | +30 |
 | Large | +50 | −20 | +50 |

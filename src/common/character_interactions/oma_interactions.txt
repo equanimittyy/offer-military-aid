@@ -31,14 +31,31 @@
 	send_options_exclusive = no
 
 	send_option = {
-		flag = oma_small
-		localization = oma_aid_small
-		current_description = oma_aid_small_desc
+		flag = oma_tiny
+		localization = oma_aid_tiny
+		current_description = oma_aid_tiny_desc
 		starts_enabled = { always = yes }
 		is_valid = {
 			custom_tooltip = {
 				text = interactions_general.tt.only_one_request
 				all_false = {
+					scope:oma_small = yes
+					scope:oma_medium = yes
+					scope:oma_large = yes
+				}
+			}
+		}
+	}
+
+	send_option = {
+		flag = oma_small
+		localization = oma_aid_small
+		current_description = oma_aid_small_desc
+		is_valid = {
+			custom_tooltip = {
+				text = interactions_general.tt.only_one_request
+				all_false = {
+					scope:oma_tiny = yes
 					scope:oma_medium = yes
 					scope:oma_large = yes
 				}
@@ -54,6 +71,7 @@
 			custom_tooltip = {
 				text = interactions_general.tt.only_one_request
 				all_false = {
+					scope:oma_tiny = yes
 					scope:oma_small = yes
 					scope:oma_large = yes
 				}
@@ -69,6 +87,7 @@
 			custom_tooltip = {
 				text = interactions_general.tt.only_one_request
 				all_false = {
+					scope:oma_tiny = yes
 					scope:oma_small = yes
 					scope:oma_medium = yes
 				}
