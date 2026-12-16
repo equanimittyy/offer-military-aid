@@ -41,9 +41,10 @@
 	}
 }
 
-# Opened only by oma_military_aid.0001, which stores the war, recipient and army size on the actor for 7 days.
+# Opened only by oma_military_aid.0001, which stores the war, recipient and army size on the actor for 7 days. Hidden, so backing out of the window leaves no menu entry.
 oma_military_aid_reward_interaction = {
 	category = interaction_category_diplomacy
+	hidden = yes
 	icon = sponsor_war_interaction
 	desc = oma_military_aid_reward_interaction_desc
 	greeting = positive
@@ -64,6 +65,22 @@ oma_military_aid_reward_interaction = {
 			text = oma_aid_war_over_tt
 			scope:actor.var:oma_aid_war ?= { is_war_leader = scope:recipient }
 		}
+		custom_tooltip = {
+			text = interactions_general.tt.must_select_one_option
+			OR = {
+				scope:oma_opinion = yes
+				scope:oma_hook = yes
+			}
+		}
+	}
+
+	send_options_exclusive = yes
+
+	send_option = {
+		flag = oma_opinion
+		localization = oma_aid_opinion
+		current_description = oma_aid_opinion_desc
+		starts_enabled = { always = yes }
 	}
 
 	send_option = {
@@ -81,7 +98,7 @@ oma_military_aid_reward_interaction = {
 	}
 
 	auto_accept = {
-		NOT = { scope:oma_hook = yes }
+		scope:oma_opinion = yes
 	}
 
 	cost = {
