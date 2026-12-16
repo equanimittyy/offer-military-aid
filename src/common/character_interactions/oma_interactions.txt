@@ -137,6 +137,7 @@ oma_military_aid_reward_interaction = {
 		scope:actor = {
 			add_gold = oma_aid_gold_cost_value
 			oma_clear_aid_choice_effect = yes
+			trigger_event = oma_military_aid.0101
 		}
 	}
 

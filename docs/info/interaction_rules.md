@@ -66,6 +66,7 @@ The prices are fixed numbers in the mod. They were calculated once from vanilla 
 | Price table | `script_values/oma_script_values.txt` (`oma_<army>_aid_gold_cost_value`) | `script_values/00_men_at_arms_values.txt:9-98`, `defines/00_defines.txt:1329` (`MAA_COST_RATIO`) |
 | Gold taken on send | `oma_interactions.txt` (`cost`) | `character_interactions/_character_interactions.info:520` |
 | Gold given back on refusal | `oma_interactions.txt` (`on_decline`) | `character_interactions/00_religious_interactions.txt:4789` (piety refund) |
+| Letter from the recipient on refusal (event `oma_military_aid.0101`) | `oma_interactions.txt` (`on_decline`) | `game/events/interaction_events/alliance_interaction_events.txt:96` (`call_ally.0101`) |
 
 ## Rewards
 

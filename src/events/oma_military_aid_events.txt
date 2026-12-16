@@ -86,3 +86,19 @@ oma_military_aid.0100 = {
 		name = EXCELLENT
 	}
 }
+
+oma_military_aid.0101 = {
+	type = letter_event
+	opening = {
+		desc = call_ally.0100.opening
+	}
+	desc = oma_military_aid.0101.desc
+	sender = {
+		character = scope:recipient
+		animation = dismissal
+	}
+
+	option = {
+		name = oma_military_aid.0101.a
+	}
+}
