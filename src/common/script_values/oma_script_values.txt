@@ -213,6 +213,17 @@ oma_aid_opinion_value = {
 	}
 }
 
+# The enemy side's war score in the picked war: positive when the recipient is losing.
+oma_aid_enemy_war_score_value = {
+	value = scope:actor.var:oma_aid_war.attacker_war_score
+	if = {
+		limit = {
+			scope:recipient = { is_attacker_in_war = scope:actor.var:oma_aid_war }
+		}
+		value = scope:actor.var:oma_aid_war.defender_war_score
+	}
+}
+
 oma_aid_enemy_opinion_value = {
 	value = -20
 	if = {

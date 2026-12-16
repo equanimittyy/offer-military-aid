@@ -90,14 +90,14 @@ With the hook reward, the recipient decides from the total of the factors below.
 |---|---|---|
 | Base: owing a favor | −100 | — |
 | Size of the army | See [Rewards](#rewards) | — |
-| Losing the picked war (enemy war score 25 or more) | +50 | `scripted_triggers/03_fp2_scripted_triggers.txt:193`, `script_values/03_dlc_fp2_script_values.txt:250` |
-| Winning the picked war (own war score 50 or more) | −50 | `scripted_triggers/03_fp2_scripted_triggers.txt:183`, `script_values/03_dlc_fp2_script_values.txt:248` |
+| Losing the picked war | +1 per point of enemy war score | `character_interactions/00_war.txt:587` (war score added point for point) |
+| Winning the picked war | −1 per point of own war score | Same as above |
 | Opinion of the player | +0.5 per point | `character_interactions/03_fp2_interactions.txt:3600` (same pattern) |
 | Greedy trait | +20 | — |
 | Paranoid trait | −20 | — |
 | Arrogant trait | −30 | — |
 
-The losing and winning factors reuse the vanilla triggers of `contract_assistance_interaction` and its tooltip text.
+The losing and winning factors use the tooltip text of the vanilla `contract_assistance_interaction`. The war score comes from `oma_aid_enemy_war_score_value` in `script_values/oma_script_values.txt`.
 
 ## Results
 

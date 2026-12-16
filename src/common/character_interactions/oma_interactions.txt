@@ -146,13 +146,15 @@ oma_military_aid_reward_interaction = {
 			desc = OMA_AI_AID_VALUE_REASON
 		}
 		modifier = {
-			add = 50
-			scope:actor.var:oma_aid_war ?= { fp2_struggle_contract_assistance_war_losing_trigger = yes }
+			add = oma_aid_enemy_war_score_value
+			exists = scope:actor.var:oma_aid_war
+			oma_aid_enemy_war_score_value > 0
 			desc = OA_AI_LOSING_WAR_REASON
 		}
 		modifier = {
-			add = -50
-			scope:actor.var:oma_aid_war ?= { fp2_struggle_contract_assistance_war_winning_trigger = yes }
+			add = oma_aid_enemy_war_score_value
+			exists = scope:actor.var:oma_aid_war
+			oma_aid_enemy_war_score_value < 0
 			desc = OA_AI_WINNING_WAR_REASON
 		}
 		opinion_modifier = {
