@@ -1,6 +1,6 @@
 ﻿l_english:
  oma_offer_military_aid_interaction:0 "Offer Military Aid"
- oma_offer_military_aid_interaction_desc:0 "Pay gold to give [recipient.GetTitledFirstName] an army of hired troops. The army disbands when the war ends."
+ oma_offer_military_aid_interaction_desc:0 "Fund an [army|E] for [recipient.GetShortUINamePossessiveNoTooltip] [war|E] in exchange for [opinion|E] or a [hook|E]\n\n#weak The [army|E] disbands when the [war|E] ends#!"
  oma_offer_military_aid_interaction_notification:0 "[actor.GetTitledFirstName] offers to send an army to aid you in your war."
  oma_aid_small:0 "Small Army"
  oma_aid_small_desc:0 "Send about 300 soldiers."
@@ -11,8 +11,8 @@
  oma_aid_hook:0 "Ask for a Favor"
  oma_aid_hook_desc:0 "Gain a [hook|E] on [recipient.GetShortUIName] instead of [opinion|E]. [recipient.GetShortUIName] can refuse."
  oma_aid_army_name:0 "Hired Aid"
- oma_military_aid_opinion:0 "Sent military aid"
- oma_funded_enemy_opinion:0 "Funded my enemy"
+ oma_military_aid_opinion:0 "Funded my war"
+ oma_funded_enemy_opinion:0 "Funded war against me"
  OMA_AI_ARMY_SIZE_REASON:0 "Army size: $VALUE|=+0$"
  OMA_AI_GREEDY_REASON:0 "Greedy: $VALUE|=+0$"
  OMA_AI_PARANOID_REASON:0 "Paranoid: $VALUE|=+0$"
