@@ -1,0 +1,4 @@
+﻿oma_reparations_war = {
+	texture = "gfx/interface/icons/casus_bellis/retaliation_cb.dds"
+	parent = casus_belli
+}

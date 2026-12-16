@@ -1,9 +1,9 @@
-﻿# Granted by oma_offer_military_aid_interaction: the enemy war leader can humiliate the player while the oma_funded_enemy_opinion grudge lasts.
+﻿# Granted by oma_offer_military_aid_interaction: the enemy war leader can demand war reparations from the player while the oma_funded_enemy_opinion grudge lasts.
 # The CB is used once: declaring adds the defender to oma_used_funded_enemy_cb, and new aid clears that entry. The opinion stays, so declaring does not make the attacker like the defender more.
 # Declaring also adds the defender to oma_funded_enemy_cb_cooldown for 5 years, which new aid does not clear, so repeated aid cannot chain retaliation wars.
 # Based on vanilla humiliation_cb without its nomad rules.
 oma_funded_enemy_cb = {
-	icon = humiliation_cb
+	icon = retaliation_cb
 	group = humiliation
 
 	target_titles = none

@@ -166,6 +166,11 @@
 				modifier = oma_funded_enemy_opinion
 				opinion = oma_aid_enemy_opinion_value
 			}
+			custom_description = {
+				text = oma_funded_enemy_cb_granted_tt
+				subject = scope:oma_enemy_leader
+				object = scope:actor
+			}
 		}
 		scope:actor = {
 			stress_impact = {

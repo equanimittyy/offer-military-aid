@@ -115,7 +115,7 @@ The army joins the war that the player picks, which the recipient leads. The "en
 
 ## Casus belli
 
-When the recipient accepts, the enemy war leader gains the casus belli `oma_funded_enemy_cb` against the player. It is in `casus_belli_types/oma_casus_belli_types.txt` and copies the vanilla humiliation war (`casus_belli_types/09_mpo_wars.txt:2489`) without its nomad rules.
+When the recipient accepts, the enemy war leader gains the casus belli `oma_funded_enemy_cb` against the player. In game it is called "Reparations War": the enemy war leader demands war reparations for the funded war. It is in `casus_belli_types/oma_casus_belli_types.txt` and copies the mechanics of the vanilla humiliation war (`casus_belli_types/09_mpo_wars.txt:2489`) without its nomad rules. It uses the vanilla retaliation icon. The game concept `oma_reparations_war` (`game_concepts/oma_game_concepts.txt`) explains the war when the player hovers over its name in the interaction window.
 
 | Rule | Value |
 |---|---|
