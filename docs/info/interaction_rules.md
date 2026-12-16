@@ -47,20 +47,20 @@ One men-at-arms stack is 100 soldiers. One siege stack is 10 engines. Pikemen (`
 | High medieval | armored footmen | crossbowmen | light horsemen | trebuchet |
 | Late medieval | armored footmen | crossbowmen | armored horsemen | bombard |
 
-Professional price: the vanilla recruit cost of every stack plus 12 months of its upkeep while raised. Levies price: 12 gold per 100 levies, the vanilla rate for mercenary levies. Both are rounded to the nearest 50.
+Both qualities use vanilla mercenary prices. Professional price: half the vanilla recruit cost of every stack, with no separate upkeep, as a mercenary company charges for its men-at-arms. Levies price: 7.2 gold per 100 levies, which is 60% of the vanilla rate for mercenary levies. At the full rate, levies cost almost as much as professional troops. Both are rounded to the nearest 50.
 
 | Quality and era | Small | Medium | Large | Huge |
 |---|---|---|---|---|
-| Professional, tribal | 350 | 1,100 | 1,800 | 3,550 |
-| Professional, early medieval | 450 | 1,250 | 2,100 | 4,100 |
-| Professional, high medieval | 500 | 1,400 | 2,350 | 4,600 |
-| Professional, late medieval | 650 | 1,900 | 3,100 | 6,150 |
-| Levies, every era | 100 | 350 | 600 | 1,200 |
+| Professional, tribal | 100 | 350 | 600 | 1,200 |
+| Professional, early medieval | 150 | 400 | 700 | 1,350 |
+| Professional, high medieval | 150 | 450 | 800 | 1,550 |
+| Professional, late medieval | 200 | 650 | 1,050 | 2,050 |
+| Levies, every era | 50 | 200 | 350 | 700 |
 
 | Rule | Mod file | Vanilla reference |
 |---|---|---|
-| Men-at-arms and siege costs | `script_values/oma_script_values.txt` (`oma_aid_professional_cost_value`) | `script_values/00_men_at_arms_values.txt:9-98` |
-| Levy cost | `script_values/oma_script_values.txt` (`oma_aid_levies_cost_value`) | `defines/00_defines.txt:1328` (`LEVY_COST_PER_100_SOLDIERS`) |
+| Men-at-arms and siege costs | `script_values/oma_script_values.txt` (`oma_aid_professional_cost_value`) | `script_values/00_men_at_arms_values.txt:9-98`, `defines/00_defines.txt:1329` (`MAA_COST_RATIO`) |
+| Levy cost | `script_values/oma_script_values.txt` (`oma_aid_levies_cost_value`) | `defines/00_defines.txt:1328` (`LEVY_COST_PER_100_SOLDIERS`, 60% of it) |
 | Gold taken on send | `oma_interactions.txt` (`cost`) | `character_interactions/_character_interactions.info:520` |
 | Gold given back on refusal | `oma_interactions.txt` (`on_decline`) | `character_interactions/00_religious_interactions.txt:4789` (piety refund) |
 
@@ -70,10 +70,10 @@ The reward follows the gold paid, so cheap levies cannot buy the same reward as 
 
 | Band | Price | Opinion reward | Enemy war leader | Acceptance bonus |
 |---|---|---|---|---|
-| 1 | under 250 | +15 | −10 | +15 |
-| 2 | 250 to 999 | +30 | −20 | +30 |
-| 3 | 1,000 to 2,999 | +45 | −30 | +45 |
-| 4 | 3,000 or more | +60 | −40 | +60 |
+| 1 | under 200 | +15 | −10 | +15 |
+| 2 | 200 to 599 | +30 | −20 | +30 |
+| 3 | 600 to 1,199 | +45 | −30 | +45 |
+| 4 | 1,200 or more | +60 | −40 | +60 |
 
 Vanilla war help gives +15 (`opinion_modifiers/00_friendship_opinions.txt:40`, `supported_my_war_opinion`) or +30 (`opinion_modifiers/00_opinion_modifiers.txt:747`, `helped_me_in_time_of_need`). Aiding an enemy gives −20 (`opinion_modifiers/00_friendship_opinions.txt:56`, `supported_my_enemy_opinion`).
 

@@ -58,27 +58,17 @@ oma_aid_siege_stacks_value = {
 	}
 }
 
-# Per-stack prices follow the era composition of oma_spawn_aid_army_effect: the vanilla recruit cost plus a year of raised upkeep, as the price of a war's worth of troops.
+# Per-stack recruit costs follow the era composition of oma_spawn_aid_army_effect.
 oma_aid_infantry_stack_cost_value = {
 	if = {
 		limit = {
 			scope:actor.culture = { has_cultural_era_or_later = culture_era_early_medieval }
 		}
-		value = heavy_infantry_high_maint_cost
-		multiply = 12
-		add = heavy_infantry_recruitment_cost
+		value = heavy_infantry_recruitment_cost
 	}
 	else = {
-		value = skirmisher_high_maint_cost
-		multiply = 12
-		add = skirmisher_recruitment_cost
+		value = skirmisher_recruitment_cost
 	}
-}
-
-oma_aid_pikemen_stack_cost_value = {
-	value = pikemen_high_maint_cost
-	multiply = 12
-	add = pikemen_recruitment_cost
 }
 
 oma_aid_ranged_stack_cost_value = {
@@ -86,14 +76,10 @@ oma_aid_ranged_stack_cost_value = {
 		limit = {
 			scope:actor.culture = { has_cultural_era_or_later = culture_era_high_medieval }
 		}
-		value = crossbowmen_high_maint_cost
-		multiply = 12
-		add = crossbowmen_recruitment_cost
+		value = crossbowmen_recruitment_cost
 	}
 	else = {
-		value = bowmen_high_maint_cost
-		multiply = 12
-		add = bowmen_recruitment_cost
+		value = bowmen_recruitment_cost
 	}
 }
 
@@ -102,14 +88,10 @@ oma_aid_cavalry_stack_cost_value = {
 		limit = {
 			scope:actor.culture = { has_cultural_era_or_later = culture_era_late_medieval }
 		}
-		value = heavy_cavalry_high_maint_cost
-		multiply = 12
-		add = heavy_cavalry_recruitment_cost
+		value = heavy_cavalry_recruitment_cost
 	}
 	else = {
-		value = light_cavalry_high_maint_cost
-		multiply = 12
-		add = light_cavalry_recruitment_cost
+		value = light_cavalry_recruitment_cost
 	}
 }
 
@@ -118,33 +100,26 @@ oma_aid_siege_stack_cost_value = {
 		limit = {
 			scope:actor.culture = { has_cultural_era_or_later = culture_era_late_medieval }
 		}
-		value = bombard_high_maint_cost
-		multiply = 12
-		add = bombard_recruitment_cost
+		value = bombard_recruitment_cost
 	}
 	else_if = {
 		limit = {
 			scope:actor.culture = { has_cultural_era_or_later = culture_era_high_medieval }
 		}
-		value = trebuchet_high_maint_cost
-		multiply = 12
-		add = trebuchet_recruitment_cost
+		value = trebuchet_recruitment_cost
 	}
 	else_if = {
 		limit = {
 			scope:actor.culture = { has_cultural_era_or_later = culture_era_early_medieval }
 		}
-		value = mangonel_high_maint_cost
-		multiply = 12
-		add = mangonel_recruitment_cost
+		value = mangonel_recruitment_cost
 	}
 	else = {
-		value = onager_high_maint_cost
-		multiply = 12
-		add = onager_recruitment_cost
+		value = onager_recruitment_cost
 	}
 }
 
+# A vanilla mercenary company charges half the recruit cost of its men-at-arms (MAA_COST_RATIO in defines) and no separate upkeep.
 oma_aid_professional_cost_value = {
 	value = {
 		value = oma_aid_infantry_stacks_value
@@ -152,7 +127,7 @@ oma_aid_professional_cost_value = {
 	}
 	add = {
 		value = oma_aid_pikemen_stacks_value
-		multiply = oma_aid_pikemen_stack_cost_value
+		multiply = pikemen_recruitment_cost
 	}
 	add = {
 		value = oma_aid_ranged_stacks_value
@@ -166,12 +141,13 @@ oma_aid_professional_cost_value = {
 		value = oma_aid_siege_stacks_value
 		multiply = oma_aid_siege_stack_cost_value
 	}
+	multiply = 0.5
 }
 
-# 12 gold per 100 levies is the vanilla mercenary levy rate (LEVY_COST_PER_100_SOLDIERS in defines).
+# 60% of the vanilla mercenary levy rate of 12 gold per 100 levies (LEVY_COST_PER_100_SOLDIERS in defines): at the full rate, levies cost almost as much as mercenary men-at-arms, so no one would pick them.
 oma_aid_levies_cost_value = {
 	value = oma_aid_stacks_value
-	multiply = 12
+	multiply = 7.2
 }
 
 oma_aid_gold_cost_value = {
@@ -191,15 +167,15 @@ oma_aid_gold_cost_value = {
 oma_aid_reward_band_value = {
 	value = 1
 	if = {
-		limit = { oma_aid_gold_cost_value >= 3000 }
+		limit = { oma_aid_gold_cost_value >= 1200 }
 		value = 4
 	}
 	else_if = {
-		limit = { oma_aid_gold_cost_value >= 1000 }
+		limit = { oma_aid_gold_cost_value >= 600 }
 		value = 3
 	}
 	else_if = {
-		limit = { oma_aid_gold_cost_value >= 250 }
+		limit = { oma_aid_gold_cost_value >= 200 }
 		value = 2
 	}
 }
