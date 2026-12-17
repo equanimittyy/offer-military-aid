@@ -16,7 +16,7 @@ The mod is for CK3 players on the current patch (1.21.x). "Done well" means it l
 
 - The shipped mod is the `src/` folder. Everything outside it (`docs/`, `.claude/`, `.devcontainer/`) is development only.
 - The vanilla game folder is mounted read-only at `/ck3/game` in the dev container. Each developer sets its host path in `.devcontainer/.env` (template: `.devcontainer/.env.example`). Paradox files are never committed.
-- Localization files are UTF-8 with a BOM; without the BOM the game ignores them.
+- Localization files are UTF-8 with a BOM; without the BOM the game ignores them. Every in-game string follows [docs/info/localization_style.md](docs/info/localization_style.md).
 - Validation: lint with `ck3-tiger` against `/ck3/game`, then test in game with `-debug_mode` and read `error.log`. There is no automated test suite.
 
 ## Working method
